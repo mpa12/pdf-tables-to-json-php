@@ -2,6 +2,7 @@
     "name": "mpa12/pdf-tables-to-json",
     "description": "PHP bindings for the pdf-tables-to-json native PDF processing binaries",
     "type": "library",
+    "license": "MIT",
     "require": {
         "php": ">=8.3",
         "symfony/process": "^7.4 || ^8.0"

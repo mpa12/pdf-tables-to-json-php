@@ -1,6 +1,10 @@
 # pdf-tables-to-json for PHP
 
-A local Composer library for nine native utilities. Requires PHP ≥8.3 and
+A standalone Composer library for the nine native utilities from
+[pdf-tables-to-json](https://github.com/mpa12/pdf-tables-to-json).
+This package is maintained in its own
+[repository](https://github.com/mpa12/pdf-tables-to-json-php).
+Requires PHP ≥8.3 and
 `symfony/process: ^7.4 || ^8.0`. When resolving dependencies from this directory,
 `config.platform.php=8.3.0` selects the compatible Symfony 7.4 branch.
 In an application, Composer uses **the application's** `config.platform`, not
@@ -15,14 +19,27 @@ using the application's lock file.
 
 ```json
 {
-  "repositories": [{"type": "path", "url": "../parsing/bindings/php"}],
+  "repositories": [{"type": "path", "url": "../pdf-tables-to-json-php"}],
   "require": {"mpa12/pdf-tables-to-json": "@dev"}
 }
 ```
 
-Binaries and their system dependencies are installed separately. The binary
-and workspace directories must already exist; the workspace directory must
-be writable by PHP. Do not use a publicly accessible web directory.
+Composer does not install native binaries, system libraries, or OCR models.
+Install them separately using the native project's
+[build and installation guide](https://github.com/mpa12/pdf-tables-to-json/blob/main/docs/1_build_and_usage.md)
+or [Debian package guide](https://github.com/mpa12/pdf-tables-to-json/blob/main/docs/11_packaging.md).
+The Debian package targets Ubuntu 24.04 amd64 and installs binaries in `/usr/bin`;
+use that as the binary directory instead of `/opt/pdf-tools/bin` in the example below.
+
+PHP and the native utilities must share a filesystem. This client launches local
+subprocesses; it is not FFI or a Docker launcher. The binary and workspace
+directories must already exist; the workspace directory must be writable by PHP.
+Do not use a publicly accessible web directory. For example, create the workspace
+as the account that will run processing:
+
+```sh
+mkdir -p /var/tmp/pdf-tools
+```
 
 ```php
 use Mpa12\PdfTablesToJson\PdfTablesToJson;
@@ -176,3 +193,28 @@ and skipped tests. The executable fixture does not test native PDF processing or
 native atomic publication. On Linux with `/proc`, `posix_kill`, and `/bin/setsid`,
 the timeout test checks a descendant's readiness and termination, including zombies
 awaiting reaping. Unsupported capabilities and missing Laravel produce explicit skips.
+
+CI runs contract tests and formatting checks on PHP 8.3, then installs Laravel 12
+for the optional integration suite. CI-only Composer dependency changes are not
+committed to the repository.
+
+## Contributing
+
+Run development commands above from this repository's root; a native checkout is
+not required for the contract tests. Keep changes focused, add a regression test
+for bug fixes, and keep formatting-only changes separate from behavior changes.
+Before submitting, run `composer test` and `composer lint`. Laravel changes also
+need `composer test:laravel` with Laravel dependencies installed. Include checks
+run, failures or skips, and documentation updates in the pull request.
+
+Adding operations or options requires coordinated changes in both repositories:
+update this package's public methods, validation, and contract tests alongside
+native positional/core validation, protocol option allowlists and argument mapping,
+and response/artifact handling. Changes at this boundary need both the PHP contract
+suite and native tests; fake executables do not validate native OCR behavior.
+See the native [architecture](https://github.com/mpa12/pdf-tables-to-json/blob/main/docs/2_architecture.md),
+[CLI protocol](https://github.com/mpa12/pdf-tables-to-json/blob/main/docs/3_cli_json_protocol.md),
+and [contributor guide](https://github.com/mpa12/pdf-tables-to-json/blob/main/docs/10_contributing.md).
+The [JSON output format](https://github.com/mpa12/pdf-tables-to-json/blob/main/docs/9_table_export.md)
+is also maintained by the native project; `page` is the 1-based retained-page
+index, not the original PDF page number.

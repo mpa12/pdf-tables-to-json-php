@@ -1,0 +1,55 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Mpa12\PdfTablesToJson\Tests\Integration;
+
+use Mpa12\PdfTablesToJson\Exception\OperationException;
+use Mpa12\PdfTablesToJson\Tests\Support\FilesystemTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+
+final class PdfTablesToJsonProtocolTest extends FilesystemTestCase
+{
+    #[DataProvider('emptyOperations')]
+    public function test_accepts_empty_result(string $method): void
+    {
+        [$client, $input] = $this->fixture('empty');
+        $result = $client->$method($input);
+        self::assertSame([], $result->data(), 'Empty data');
+        self::assertSame($method === 'tablesToJson' ? null : false, $result->hasTables(), 'Empty table flag');
+        self::assertSame($method === 'processPdfDebug' ? ['contrast', 'denoise', 'rotated'] : [], array_keys($result->artifacts()), 'Exact empty artifact keys');
+        self::assertNull($result->outputPath(), 'No output');
+    }
+
+    public static function emptyOperations(): iterable
+    {
+        foreach (['detectTablesPdf', 'processPdfDebug', 'tablesToJson'] as $method) {
+            yield $method => [$method];
+        }
+    }
+
+    #[DataProvider('invalidResponses')]
+    public function test_rejects_failed_or_invalid_response_and_cleans_workspace(string $mode): void
+    {
+        [$client, $input] = $this->fixture($mode);
+        $debug = str_starts_with($mode, 'missingdebug');
+        try {
+            $debug ? $client->processPdfDebug($input) : $client->rotatePdf($input);
+            self::fail('Expected response to be rejected.');
+        } catch (OperationException $error) {
+            self::assertSame($mode === 'error' ? 'fixture_error' : 'invalid_response', $error->errorCode);
+            self::assertSame($debug ? 'process_pdf_debug' : 'rotate_pdf', $error->operation, 'Operation diagnostic');
+            self::assertSame('fixture diagnostic', $error->stderr, 'Stderr diagnostic');
+            self::assertNotSame('', $error->stdout, 'Stdout diagnostic');
+            self::assertSame($mode === 'error' ? 7 : ($mode === 'exitstatus' ? 3 : 0), $error->exitCode, 'Exit diagnostic');
+            self::assertSame([], glob($this->root.'/work/*'), 'Failure removes workspace');
+        }
+    }
+
+    public static function invalidResponses(): iterable
+    {
+        foreach (['error', 'malformed', 'version', 'floatversion', 'status', 'arrayartifacts', 'datashape', 'boolshape', 'nullbool', 'relative', 'outside', 'missing', 'noise', 'exitstatus', 'missingdebugdata', 'missingdebugbool'] as $mode) {
+            yield $mode => [$mode];
+        }
+    }
+}

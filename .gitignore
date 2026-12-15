@@ -1,0 +1,12 @@
+# Composer dependencies
+/vendor/
+
+# PHPUnit cache, local configuration and coverage reports
+/.phpunit.cache/
+/.phpunit.result.cache
+/phpunit.xml
+/coverage/
+
+# Local IDE settings
+/.idea/
+/.vscode/

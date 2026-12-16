@@ -21,8 +21,8 @@ final class PdfTablesToJsonOperationsTest extends FilesystemTestCase
         self::assertSame(['--request-json', $workspace.'/request.json'], $invocation['arguments'], 'Argument vector');
         self::assertSame(['protocolVersion' => 1, 'input' => $input, 'workspace' => $workspace, 'options' => $options], $invocation['request'], 'Complete request');
         self::assertSame($hasData ? [['operation' => $binary, 'options' => $options]] : [], $result->data(), 'Exact returned data');
-        self::assertSame(in_array($method, ['detectTablesPdf', 'processPdfDebug'], true) ? true : null, $result->hasTables(), 'Table flag');
-        if ($method === 'processPdfDebug') {
+        self::assertSame(in_array($method, ['filterTablePages', 'extractTablesDebug'], true) ? true : null, $result->hasTables(), 'Table flag');
+        if ($method === 'extractTablesDebug') {
             self::assertSame(['contrast', 'denoise', 'rotated', 'detected', 'textLayer', 'json'], array_keys($result->artifacts()), 'Exact debug keys');
         }
     }
@@ -30,19 +30,19 @@ final class PdfTablesToJsonOperationsTest extends FilesystemTestCase
     public static function operations(): array
     {
         return [
-            'process defaults' => ['processPdf', 'process_pdf', [], ['workers' => 2], true],
-            'debug defaults' => ['processPdfDebug', 'process_pdf_debug', [], [], false],
-            'contrast defaults' => ['contrastPdf', 'contrast_pdf', [], ['threshold' => 180], false],
-            'denoise defaults' => ['denoisePdf', 'denoise_pdf', [], ['maxArea' => 4, 'threshold' => 245], false],
-            'rotate defaults' => ['rotatePdf', 'rotate_pdf', [], [], false],
-            'red lines defaults' => ['redLinesPdf', 'red_lines_pdf', [], [], false],
-            'detect defaults' => ['detectTablesPdf', 'detect_tables_pdf', [], [], false],
-            'text layer defaults' => ['textLayerPdf', 'text_layer_pdf', [], ['languages' => 'rus+eng'], false],
-            'export defaults' => ['tablesToJson', 'tables_to_json', [], [], true],
-            'custom workers' => ['processPdf', 'process_pdf', [7], ['workers' => 7], true],
-            'custom contrast' => ['contrastPdf', 'contrast_pdf', [null, 93], ['threshold' => 93], false],
-            'custom denoise' => ['denoisePdf', 'denoise_pdf', [null, 17, 211], ['maxArea' => 17, 'threshold' => 211], false],
-            'custom languages' => ['textLayerPdf', 'text_layer_pdf', [null, 'eng+deu'], ['languages' => 'eng+deu'], false],
+            'process defaults' => ['extractTables', 'pdf_extract_tables', [], ['workers' => 2], true],
+            'debug defaults' => ['extractTablesDebug', 'pdf_extract_tables_debug', [], [], false],
+            'contrast defaults' => ['enhanceContrast', 'pdf_enhance_contrast', [], ['threshold' => 180], false],
+            'denoise defaults' => ['denoise', 'pdf_denoise', [], ['maxArea' => 4, 'threshold' => 245], false],
+            'rotate defaults' => ['deskew', 'pdf_deskew', [], [], false],
+            'red lines defaults' => ['highlightLines', 'pdf_highlight_lines', [], [], false],
+            'detect defaults' => ['filterTablePages', 'pdf_filter_table_pages', [], [], false],
+            'text layer defaults' => ['addTextLayer', 'pdf_add_text_layer', [], ['languages' => 'rus+eng'], false],
+            'export defaults' => ['extractTablesFromTextLayer', 'pdf_extract_tables_from_text_layer', [], [], true],
+            'custom workers' => ['extractTables', 'pdf_extract_tables', [7], ['workers' => 7], true],
+            'custom contrast' => ['enhanceContrast', 'pdf_enhance_contrast', [null, 93], ['threshold' => 93], false],
+            'custom denoise' => ['denoise', 'pdf_denoise', [null, 17, 211], ['maxArea' => 17, 'threshold' => 211], false],
+            'custom languages' => ['addTextLayer', 'pdf_add_text_layer', [null, 'eng+deu'], ['languages' => 'eng+deu'], false],
         ];
     }
 
@@ -59,7 +59,7 @@ final class PdfTablesToJsonOperationsTest extends FilesystemTestCase
 
     public static function outputOperations(): iterable
     {
-        foreach (['contrastPdf', 'denoisePdf', 'rotatePdf', 'redLinesPdf', 'detectTablesPdf', 'textLayerPdf', 'tablesToJson'] as $method) {
+        foreach (['enhanceContrast', 'denoise', 'deskew', 'highlightLines', 'filterTablePages', 'addTextLayer', 'extractTablesFromTextLayer'] as $method) {
             yield $method => [$method];
         }
     }
@@ -79,11 +79,11 @@ final class PdfTablesToJsonOperationsTest extends FilesystemTestCase
     public static function invalidOptions(): array
     {
         return [
-            'workers low' => ['processPdf', [0]], 'workers high' => ['processPdf', [33]],
-            'contrast threshold' => ['contrastPdf', [null, 256]],
-            'denoise area low' => ['denoisePdf', [null, 0]], 'denoise area high' => ['denoisePdf', [null, 1001]],
-            'denoise threshold' => ['denoisePdf', [null, 4, 0]],
-            'languages' => ['textLayerPdf', [null, 'eng;cmd']],
+            'workers low' => ['extractTables', [0]], 'workers high' => ['extractTables', [33]],
+            'contrast threshold' => ['enhanceContrast', [null, 256]],
+            'denoise area low' => ['denoise', [null, 0]], 'denoise area high' => ['denoise', [null, 1001]],
+            'denoise threshold' => ['denoise', [null, 4, 0]],
+            'languages' => ['addTextLayer', [null, 'eng;cmd']],
         ];
     }
 }

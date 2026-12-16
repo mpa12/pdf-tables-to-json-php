@@ -14,8 +14,8 @@ final class OperationResultTest extends FilesystemTestCase
     public function test_serializes_data_and_empty_artifacts(): void
     {
         [$client, $input] = $this->fixture();
-        $result = $client->processPdf($input);
-        $expected = ['protocolVersion' => 1, 'status' => 'ok', 'data' => [['operation' => 'process_pdf', 'options' => ['workers' => 2]]], 'artifacts' => []];
+        $result = $client->extractTables($input);
+        $expected = ['protocolVersion' => 1, 'status' => 'ok', 'data' => [['operation' => 'pdf_extract_tables', 'options' => ['workers' => 2]]], 'artifacts' => []];
 
         $this->assertSame($expected, $result->toArray());
         $this->assertSame($expected, json_decode($result->toJson(), true, 512, JSON_THROW_ON_ERROR));
@@ -26,7 +26,7 @@ final class OperationResultTest extends FilesystemTestCase
     public function test_serializes_artifacts_and_has_tables_without_adding_absent_data(): void
     {
         [$client, $input] = $this->fixture();
-        $result = $client->detectTablesPdf($input);
+        $result = $client->filterTablePages($input);
 
         $this->assertSame(['protocolVersion' => 1, 'status' => 'ok', 'artifacts' => ['output' => $result->outputPath()], 'hasTables' => true], $result->toArray());
         $this->assertSame($result->toArray(), json_decode($result->toJson(), true, 512, JSON_THROW_ON_ERROR));
@@ -35,8 +35,8 @@ final class OperationResultTest extends FilesystemTestCase
     public function test_cleanup_is_idempotent_and_does_not_affect_other_private_workspaces(): void
     {
         [$client, $input] = $this->fixture();
-        $first = $client->rotatePdf($input);
-        $second = $client->rotatePdf($input);
+        $first = $client->deskew($input);
+        $second = $client->deskew($input);
         $workspace = $first->workspaceDirectory();
 
         $this->assertNotSame($workspace, $second->workspaceDirectory());
@@ -52,7 +52,7 @@ final class OperationResultTest extends FilesystemTestCase
     public function test_workspace_survives_result_destruction(): void
     {
         [$client, $input] = $this->fixture();
-        $result = $client->rotatePdf($input);
+        $result = $client->deskew($input);
         $workspace = $result->workspaceDirectory();
 
         unset($result);
@@ -65,7 +65,7 @@ final class OperationResultTest extends FilesystemTestCase
     {
         [$client, $input] = $this->fixture();
         $output = $this->root.'/external.pdf';
-        $result = $client->rotatePdf($input, $output);
+        $result = $client->deskew($input, $output);
 
         $result->cleanup();
 

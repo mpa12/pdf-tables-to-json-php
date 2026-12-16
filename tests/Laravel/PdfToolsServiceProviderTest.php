@@ -42,9 +42,9 @@ final class PdfToolsServiceProviderTest extends FilesystemTestCase
             $this->assertSame($config, $app['config']->get('pdf-tools'));
             $this->assertSame($app->make(PdfTablesToJson::class), $app->make(PdfTablesToJson::class));
 
-            $result = PdfFacade::processPdf($input, workers: 5);
+            $result = PdfFacade::extractTables($input, workers: 5);
 
-            $this->assertSame([['operation' => 'process_pdf', 'options' => ['workers' => 5]]], $result->data());
+            $this->assertSame([['operation' => 'pdf_extract_tables', 'options' => ['workers' => 5]]], $result->data());
             $this->assertSame($this->root.'/work', dirname($result->workspaceDirectory()));
             $workspace = $result->workspaceDirectory();
             $result->cleanup();

@@ -32,8 +32,8 @@ abstract class FilesystemTestCase extends TestCase
     {
         mkdir($this->root.'/bin', 0700);
         mkdir($this->root.'/work', 0700);
-        foreach (['process_pdf', 'process_pdf_debug', 'contrast_pdf', 'denoise_pdf', 'rotate_pdf',
-            'red_lines_pdf', 'detect_tables_pdf', 'text_layer_pdf', 'tables_to_json'] as $binary) {
+        foreach (['pdf_extract_tables', 'pdf_extract_tables_debug', 'pdf_enhance_contrast', 'pdf_denoise', 'pdf_deskew',
+            'pdf_highlight_lines', 'pdf_filter_table_pages', 'pdf_add_text_layer', 'pdf_extract_tables_from_text_layer'] as $binary) {
             self::assertTrue(copy(__DIR__.'/../fixtures/native.php', $this->root.'/bin/'.$binary), 'Copy fixture');
             self::assertTrue(chmod($this->root.'/bin/'.$binary, 0700), 'Make fixture executable');
         }

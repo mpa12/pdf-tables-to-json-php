@@ -39,9 +39,9 @@ if ($mode === 'malformed') {
     exit;
 }
 $response = ['protocolVersion' => 1, 'status' => 'ok', 'artifacts' => (object) []];
-if ($operation === 'detect_tables_pdf' && $mode === 'empty') {
+if ($operation === 'pdf_filter_table_pages' && $mode === 'empty') {
     $response['hasTables'] = false;
-} elseif ($operation === 'process_pdf_debug') {
+} elseif ($operation === 'pdf_extract_tables_debug') {
     $response['hasTables'] = $mode !== 'empty';
     $response['data'] = [];
     if ($mode === 'missingdebugdata') {
@@ -55,7 +55,7 @@ if ($operation === 'detect_tables_pdf' && $mode === 'empty') {
         file_put_contents($file, $name);
         $response['artifacts']->$name = $file;
     }
-} elseif (in_array($operation, ['process_pdf', 'tables_to_json'], true)) {
+} elseif (in_array($operation, ['pdf_extract_tables', 'pdf_extract_tables_from_text_layer'], true)) {
     $response['data'] = $mode === 'empty' ? [] : [['operation' => $operation, 'options' => $request['options']]];
     if (isset($request['output'])) {
         file_put_contents($request['output'], json_encode($response['data']));
@@ -65,7 +65,7 @@ if ($operation === 'detect_tables_pdf' && $mode === 'empty') {
     $file = $request['output'] ?? $request['workspace'].'/result file.pdf';
     file_put_contents($file, '%PDF fixture');
     $response['artifacts']->output = $file;
-    if ($operation === 'detect_tables_pdf') {
+    if ($operation === 'pdf_filter_table_pages') {
         $response['hasTables'] = true;
     }
 }

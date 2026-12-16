@@ -16,14 +16,14 @@ final class PdfTablesToJsonProtocolTest extends FilesystemTestCase
         [$client, $input] = $this->fixture('empty');
         $result = $client->$method($input);
         self::assertSame([], $result->data(), 'Empty data');
-        self::assertSame($method === 'tablesToJson' ? null : false, $result->hasTables(), 'Empty table flag');
-        self::assertSame($method === 'processPdfDebug' ? ['contrast', 'denoise', 'rotated'] : [], array_keys($result->artifacts()), 'Exact empty artifact keys');
+        self::assertSame($method === 'extractTablesFromTextLayer' ? null : false, $result->hasTables(), 'Empty table flag');
+        self::assertSame($method === 'extractTablesDebug' ? ['contrast', 'denoise', 'rotated'] : [], array_keys($result->artifacts()), 'Exact empty artifact keys');
         self::assertNull($result->outputPath(), 'No output');
     }
 
     public static function emptyOperations(): iterable
     {
-        foreach (['detectTablesPdf', 'processPdfDebug', 'tablesToJson'] as $method) {
+        foreach (['filterTablePages', 'extractTablesDebug', 'extractTablesFromTextLayer'] as $method) {
             yield $method => [$method];
         }
     }
@@ -34,11 +34,11 @@ final class PdfTablesToJsonProtocolTest extends FilesystemTestCase
         [$client, $input] = $this->fixture($mode);
         $debug = str_starts_with($mode, 'missingdebug');
         try {
-            $debug ? $client->processPdfDebug($input) : $client->rotatePdf($input);
+            $debug ? $client->extractTablesDebug($input) : $client->deskew($input);
             self::fail('Expected response to be rejected.');
         } catch (OperationException $error) {
             self::assertSame($mode === 'error' ? 'fixture_error' : 'invalid_response', $error->errorCode);
-            self::assertSame($debug ? 'process_pdf_debug' : 'rotate_pdf', $error->operation, 'Operation diagnostic');
+            self::assertSame($debug ? 'pdf_extract_tables_debug' : 'pdf_deskew', $error->operation, 'Operation diagnostic');
             self::assertSame('fixture diagnostic', $error->stderr, 'Stderr diagnostic');
             self::assertNotSame('', $error->stdout, 'Stdout diagnostic');
             self::assertSame($mode === 'error' ? 7 : ($mode === 'exitstatus' ? 3 : 0), $error->exitCode, 'Exit diagnostic');

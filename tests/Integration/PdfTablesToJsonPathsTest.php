@@ -26,7 +26,7 @@ final class PdfTablesToJsonPathsTest extends FilesystemTestCase
         }
 
         try {
-            $client->rotatePdf($input, $output);
+            $client->deskew($input, $output);
             $this->fail('Expected unsafe output to be rejected.');
         } catch (OperationException $exception) {
             $this->assertSame('invalid_argument', $exception->errorCode);
@@ -51,11 +51,11 @@ final class PdfTablesToJsonPathsTest extends FilesystemTestCase
     public function test_rejects_executable_symlink_escape_without_leaking_workspace(): void
     {
         [$client, $input] = $this->fixture();
-        unlink($this->root.'/bin/rotate_pdf');
-        $this->linkOrSkip(PHP_BINARY, $this->root.'/bin/rotate_pdf');
+        unlink($this->root.'/bin/pdf_deskew');
+        $this->linkOrSkip(PHP_BINARY, $this->root.'/bin/pdf_deskew');
 
         try {
-            $client->rotatePdf($input);
+            $client->deskew($input);
             $this->fail('Expected executable symlink escape to be rejected.');
         } catch (OperationException $exception) {
             $this->assertSame('execution_failed', $exception->errorCode);
@@ -71,7 +71,7 @@ final class PdfTablesToJsonPathsTest extends FilesystemTestCase
         file_put_contents($output, 'preserve me');
 
         try {
-            $client->rotatePdf($input, $output);
+            $client->deskew($input, $output);
             $this->fail('Expected the fixture operation to fail.');
         } catch (OperationException $exception) {
             $this->assertSame('fixture_error', $exception->errorCode);

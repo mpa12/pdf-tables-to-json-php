@@ -11,8 +11,8 @@ use Symfony\Component\Process\Process;
 final class PdfTablesToJson
 {
     private const OPERATIONS = [
-        'process_pdf', 'process_pdf_debug', 'contrast_pdf', 'denoise_pdf', 'rotate_pdf',
-        'red_lines_pdf', 'detect_tables_pdf', 'text_layer_pdf', 'tables_to_json',
+        'pdf_extract_tables', 'pdf_extract_tables_debug', 'pdf_enhance_contrast', 'pdf_denoise', 'pdf_deskew',
+        'pdf_highlight_lines', 'pdf_filter_table_pages', 'pdf_add_text_layer', 'pdf_extract_tables_from_text_layer',
     ];
 
     private readonly string $binaryDirectory;
@@ -31,28 +31,28 @@ final class PdfTablesToJson
         }
     }
 
-    public function processPdf(string $input, int $workers = 2): OperationResult
+    public function extractTables(string $input, int $workers = 2): OperationResult
     {
         if ($workers < 1 || $workers > 32) {
             throw new \InvalidArgumentException('Workers must be between 1 and 32.');
         }
 
-        return $this->execute('process_pdf', $input, null, ['workers' => $workers]);
+        return $this->execute('pdf_extract_tables', $input, null, ['workers' => $workers]);
     }
 
-    public function processPdfDebug(string $input): OperationResult
+    public function extractTablesDebug(string $input): OperationResult
     {
-        return $this->execute('process_pdf_debug', $input);
+        return $this->execute('pdf_extract_tables_debug', $input);
     }
 
-    public function contrastPdf(string $input, ?string $output = null, int $threshold = 180): OperationResult
+    public function enhanceContrast(string $input, ?string $output = null, int $threshold = 180): OperationResult
     {
         self::threshold($threshold);
 
-        return $this->execute('contrast_pdf', $input, $output, ['threshold' => $threshold]);
+        return $this->execute('pdf_enhance_contrast', $input, $output, ['threshold' => $threshold]);
     }
 
-    public function denoisePdf(string $input, ?string $output = null, int $maxArea = 4, int $threshold = 245): OperationResult
+    public function denoise(string $input, ?string $output = null, int $maxArea = 4, int $threshold = 245): OperationResult
     {
         self::threshold($threshold);
         if ($threshold === 0) {
@@ -62,36 +62,36 @@ final class PdfTablesToJson
             throw new \InvalidArgumentException('maxArea must be between 1 and 1000.');
         }
 
-        return $this->execute('denoise_pdf', $input, $output, ['maxArea' => $maxArea, 'threshold' => $threshold]);
+        return $this->execute('pdf_denoise', $input, $output, ['maxArea' => $maxArea, 'threshold' => $threshold]);
     }
 
-    public function rotatePdf(string $input, ?string $output = null): OperationResult
+    public function deskew(string $input, ?string $output = null): OperationResult
     {
-        return $this->execute('rotate_pdf', $input, $output);
+        return $this->execute('pdf_deskew', $input, $output);
     }
 
-    public function redLinesPdf(string $input, ?string $output = null): OperationResult
+    public function highlightLines(string $input, ?string $output = null): OperationResult
     {
-        return $this->execute('red_lines_pdf', $input, $output);
+        return $this->execute('pdf_highlight_lines', $input, $output);
     }
 
-    public function detectTablesPdf(string $input, ?string $output = null): OperationResult
+    public function filterTablePages(string $input, ?string $output = null): OperationResult
     {
-        return $this->execute('detect_tables_pdf', $input, $output);
+        return $this->execute('pdf_filter_table_pages', $input, $output);
     }
 
-    public function textLayerPdf(string $input, ?string $output = null, string $languages = 'rus+eng'): OperationResult
+    public function addTextLayer(string $input, ?string $output = null, string $languages = 'rus+eng'): OperationResult
     {
         if (! preg_match('/\A[A-Za-z0-9_]+(?:\+[A-Za-z0-9_]+)*\z/', $languages)) {
             throw new \InvalidArgumentException('Languages must be OCR identifiers separated by +.');
         }
 
-        return $this->execute('text_layer_pdf', $input, $output, ['languages' => $languages]);
+        return $this->execute('pdf_add_text_layer', $input, $output, ['languages' => $languages]);
     }
 
-    public function tablesToJson(string $input, ?string $output = null): OperationResult
+    public function extractTablesFromTextLayer(string $input, ?string $output = null): OperationResult
     {
-        return $this->execute('tables_to_json', $input, $output);
+        return $this->execute('pdf_extract_tables_from_text_layer', $input, $output);
     }
 
     private function execute(string $operation, string $input, ?string $output = null, array $options = []): OperationResult
@@ -225,10 +225,10 @@ final class PdfTablesToJson
 
     private function validateOperation(string $operation, \stdClass $response, array $artifacts, ?string $output): void
     {
-        if (in_array($operation, ['process_pdf', 'tables_to_json'], true) && ! isset($response->data)) {
+        if (in_array($operation, ['pdf_extract_tables', 'pdf_extract_tables_from_text_layer'], true) && ! isset($response->data)) {
             throw new \UnexpectedValueException('Operation requires a data array.');
         }
-        if ($operation === 'detect_tables_pdf') {
+        if ($operation === 'pdf_filter_table_pages') {
             if (! isset($response->hasTables)) {
                 throw new \UnexpectedValueException('Detection requires hasTables.');
             }
@@ -240,7 +240,7 @@ final class PdfTablesToJson
                 return;
             }
         }
-        if ($operation === 'process_pdf_debug') {
+        if ($operation === 'pdf_extract_tables_debug') {
             if (! isset($response->hasTables, $response->data)) {
                 throw new \UnexpectedValueException('Debug requires hasTables and data.');
             }
@@ -255,7 +255,7 @@ final class PdfTablesToJson
                 throw new \UnexpectedValueException('Empty debug detection requires empty data and exactly three preprocessing artifacts.');
             }
         }
-        if (in_array($operation, ['contrast_pdf', 'denoise_pdf', 'rotate_pdf', 'red_lines_pdf', 'detect_tables_pdf', 'text_layer_pdf'], true)
+        if (in_array($operation, ['pdf_enhance_contrast', 'pdf_denoise', 'pdf_deskew', 'pdf_highlight_lines', 'pdf_filter_table_pages', 'pdf_add_text_layer'], true)
             && ! isset($artifacts['output'])) {
             throw new \UnexpectedValueException('PDF operation requires artifacts.output.');
         }

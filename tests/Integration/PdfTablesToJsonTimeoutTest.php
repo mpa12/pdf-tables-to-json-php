@@ -18,7 +18,7 @@ final class PdfTablesToJsonTimeoutTest extends FilesystemTestCase
         $client = new PdfTablesToJson($this->root.'/bin', $this->root.'/work', 0.2);
 
         try {
-            $client->rotatePdf($input);
+            $client->deskew($input);
             $this->fail('Expected the operation to time out.');
         } catch (OperationException $exception) {
             $this->assertSame('timeout', $exception->errorCode);
@@ -38,7 +38,7 @@ final class PdfTablesToJsonTimeoutTest extends FilesystemTestCase
         try {
             $client = new PdfTablesToJson($this->root.'/bin', $this->root.'/work', 2);
             try {
-                $client->rotatePdf($input);
+                $client->deskew($input);
                 $this->fail('Expected the operation with a descendant to time out.');
             } catch (OperationException $exception) {
                 $this->assertSame('timeout', $exception->errorCode);

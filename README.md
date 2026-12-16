@@ -10,6 +10,8 @@ Requires PHP ≥8.3 and
 In an application, Composer uses **the application's** `config.platform`, not
 the dependency's setting; Symfony 8 requires PHP ≥8.4.
 
+See the [API reference](#api) for methods and options, or the [Laravel examples](#laravel) for facade usage.
+
 ## Installation
 
 Install the package in your application:
@@ -24,7 +26,7 @@ Composer does not install native binaries, system libraries, or OCR models.
 Install them separately using the native project's
 [build and installation guide](https://github.com/mpa12/pdf-tables-to-json/blob/main/docs/1_build_and_usage.md)
 or [Debian package guide](https://github.com/mpa12/pdf-tables-to-json/blob/main/docs/11_packaging.md).
-The Debian package targets Ubuntu 24.04 amd64 and installs binaries in `/usr/bin`;
+The Debian 12 and Ubuntu 24.04 amd64 packages install binaries in `/usr/bin`;
 use that as the binary directory instead of `/opt/pdf-tools/bin` in the example below.
 
 PHP and the native utilities must share a filesystem. This client launches local
@@ -43,7 +45,7 @@ use Mpa12\PdfTablesToJson\Exception\OperationException;
 
 $pdf = new PdfTablesToJson('/opt/pdf-tools/bin', '/var/tmp/pdf-tools', timeout: 300);
 try {
-    $result = $pdf->processPdf('/data/input.pdf', workers: 2);
+    $result = $pdf->extractTables('/data/input.pdf', workers: 2);
     try {
         $tables = $result->data();
         echo $result->toJson(JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
@@ -59,18 +61,19 @@ try {
 ## API
 
 All methods return `Mpa12\PdfTablesToJson\OperationResult`.
+Upgrade the client and native tools together. This client requires the `pdf_` commands listed below.
 
-| Method | Parameters after `string $input` |
-|---|---|
-| `processPdf` | `int $workers = 2` (1–32) |
-| `processPdfDebug` | — |
-| `contrastPdf` | `?string $output = null, int $threshold = 180` (0–255) |
-| `denoisePdf` | `?string $output = null, int $maxArea = 4, int $threshold = 245` (1–1000; 1–255) |
-| `rotatePdf` | `?string $output = null` |
-| `redLinesPdf` | `?string $output = null` |
-| `detectTablesPdf` | `?string $output = null` |
-| `textLayerPdf` | `?string $output = null, string $languages = 'rus+eng'` |
-| `tablesToJson` | `?string $output = null` |
+| Method | Native command | Parameters after `string $input` |
+|---|---|---|
+| `extractTables` | `pdf_extract_tables` | `int $workers = 2` (1–32) |
+| `extractTablesDebug` | `pdf_extract_tables_debug` | — |
+| `enhanceContrast` | `pdf_enhance_contrast` | `?string $output = null, int $threshold = 180` (0–255) |
+| `denoise` | `pdf_denoise` | `?string $output = null, int $maxArea = 4, int $threshold = 245` (1–1000; 1–255) |
+| `deskew` | `pdf_deskew` | `?string $output = null` |
+| `highlightLines` | `pdf_highlight_lines` | `?string $output = null` |
+| `filterTablePages` | `pdf_filter_table_pages` | `?string $output = null` |
+| `addTextLayer` | `pdf_add_text_layer` | `?string $output = null, string $languages = 'rus+eng'` |
+| `extractTablesFromTextLayer` | `pdf_extract_tables_from_text_layer` | `?string $output = null` |
 
 `data()` returns tables, or an empty array when no data is available.
 `artifacts()` maps names to absolute paths; `outputPath()` returns the
@@ -80,13 +83,13 @@ All methods return `Mpa12\PdfTablesToJson\OperationResult`.
 preserves an empty `artifacts` value as an object `{}`. `workspaceDirectory()`
 returns the result's workspace directory.
 
-For `detectTablesPdf`, finding no tables is a successful result:
-`hasTables() === false`, with no artifacts. In this case, `processPdfDebug`
+For `filterTablePages`, finding no tables is a successful result:
+`hasTables() === false`, with no artifacts. In this case, `extractTablesDebug`
 returns empty data and only `contrast`, `denoise`, and `rotated` artifacts;
 when tables are found, it also returns `detected`, `textLayer`, and `json`.
 
 ```php
-$result = $pdf->rotatePdf('/data/input.pdf', '/data/rotated.pdf');
+$result = $pdf->deskew('/data/input.pdf', '/data/rotated.pdf');
 echo $result->outputPath();
 $result->cleanup(); // /data/rotated.pdf is preserved
 ```
@@ -176,7 +179,7 @@ when first resolved.
 ```php
 use Mpa12\PdfTablesToJson\Laravel\PdfTablesToJson;
 
-$result = PdfTablesToJson::processPdf('/data/report.pdf', workers: 2);
+$result = PdfTablesToJson::extractTables('/data/report.pdf', workers: 2);
 try {
     $tables = $result->data();
 } finally {
@@ -301,6 +304,6 @@ suite and native tests; fake executables do not validate native OCR behavior.
 See the native [architecture](https://github.com/mpa12/pdf-tables-to-json/blob/main/docs/2_architecture.md),
 [CLI protocol](https://github.com/mpa12/pdf-tables-to-json/blob/main/docs/3_cli_json_protocol.md),
 and [contributor guide](https://github.com/mpa12/pdf-tables-to-json/blob/main/docs/10_contributing.md).
-The [JSON output format](https://github.com/mpa12/pdf-tables-to-json/blob/main/docs/9_table_export.md)
+The [JSON output format](https://github.com/mpa12/pdf-tables-to-json/blob/main/docs/9_pdf_extract_tables_from_text_layer.md)
 is also maintained by the native project; `page` is the 1-based retained-page
 index, not the original PDF page number.

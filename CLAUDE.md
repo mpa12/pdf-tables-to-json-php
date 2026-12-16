@@ -15,6 +15,15 @@ composer format
 composer test:laravel
 ```
 
+For development without host PHP/Composer, use `docker compose build --pull`, then
+`docker compose run --rm php composer install`. Prefix the Composer commands above
+with `docker compose run --rm php`. On Linux export `LOCAL_UID=$(id -u)` and
+`LOCAL_GID=$(id -g)` first to match checkout ownership. GitHub Actions uses this
+same Dockerfile and Compose service. Run Laravel integration tests with
+`docker compose run --rm php sh docker/test-laravel.sh`; this installs Laravel 12
+in a temporary directory without changing the checkout's manifests or vendor.
+The image does not include native PDF binaries or OCR models.
+
 Tests use PHPUnit 12.5 and fake native executables; they do not prove native OCR behavior. Suites and bootstrap are configured in `phpunit.xml.dist`. The contract suite covers operation routing, validation, protocol responses, filesystem safety, cleanup and timeouts. Optional Laravel tests require Laravel dependencies; CI installs `laravel/framework:^12.0` before running them. `PDF_TOOLS_AUTOLOAD` can supply another application's dependencies while tests use this checkout's source code. Missing Laravel and unsupported process-control capabilities produce explicit skips.
 
 Formatting uses Pint's Laravel preset in `pint.json`. Match the surrounding code's style.

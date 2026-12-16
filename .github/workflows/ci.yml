@@ -16,23 +16,20 @@ jobs:
   php:
     name: PHP bindings
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
-      - name: Set up PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.3'
-          extensions: mbstring, dom, xml, posix
-          tools: composer:v2
-          coverage: none
+      - name: Match checkout file ownership
+        run: |
+          printf 'LOCAL_UID=%s\n' "$(id -u)" >> "$GITHUB_ENV"
+          printf 'LOCAL_GID=%s\n' "$(id -g)" >> "$GITHUB_ENV"
+      - name: Build development image
+        run: docker compose build --pull
       - name: Install dependencies
-        run: composer install --prefer-dist --no-interaction --no-progress
+        run: docker compose run --rm -T php composer install --prefer-dist --no-interaction --no-progress
       - name: Check PHP formatting
-        run: composer lint
+        run: docker compose run --rm -T php composer lint
       - name: Run binding tests
-        run: composer test
-      - name: Install Laravel for integration tests
-        run: composer require --dev 'laravel/framework:^12.0' --with-all-dependencies --prefer-dist --no-interaction --no-progress
+        run: docker compose run --rm -T php composer test
       - name: Run Laravel integration tests
-        run: composer test:laravel
+        run: docker compose run --rm -T php sh docker/test-laravel.sh

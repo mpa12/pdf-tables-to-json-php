@@ -8,21 +8,17 @@ Requires PHP ≥8.3 and
 `symfony/process: ^7.4 || ^8.0`. When resolving dependencies from this directory,
 `config.platform.php=8.3.0` selects the compatible Symfony 7.4 branch.
 In an application, Composer uses **the application's** `config.platform`, not
-the dependency's setting; Symfony 8 requires PHP ≥8.4. The package has not been published.
+the dependency's setting; Symfony 8 requires PHP ≥8.4.
 
 ## Installation
 
-Add a path repository pointing to this directory and the dependency
-`"mpa12/pdf-tables-to-json": "@dev"` to your application's `composer.json`, then run
-`composer update mpa12/pdf-tables-to-json`. For production, pin dependency versions
-using the application's lock file.
+Install the package in your application:
 
-```json
-{
-  "repositories": [{"type": "path", "url": "../pdf-tables-to-json-php"}],
-  "require": {"mpa12/pdf-tables-to-json": "@dev"}
-}
+```sh
+composer require mpa12/pdf-tables-to-json
 ```
+
+For production, pin dependency versions using the application's lock file.
 
 Composer does not install native binaries, system libraries, or OCR models.
 Install them separately using the native project's
@@ -127,9 +123,55 @@ is not an executable sandbox.
 ## Laravel
 
 The core does not depend on Laravel. The package includes an auto-discovered
-`PdfToolsServiceProvider` and a Facade. Settings are in `config/pdf-tools.php`;
-environment variables are `PDF_TOOLS_BINARY_DIRECTORY`,
-`PDF_TOOLS_WORKSPACE_DIRECTORY`, and `PDF_TOOLS_TIMEOUT`.
+`PdfToolsServiceProvider` and a Facade.
+
+### Configuration
+
+You can configure the package through your application's `.env` without
+publishing the configuration file:
+
+```dotenv
+PDF_TOOLS_BINARY_DIRECTORY=/usr/bin
+PDF_TOOLS_WORKSPACE_DIRECTORY=/var/tmp/pdf-tools
+PDF_TOOLS_TIMEOUT=300
+```
+
+Use the directory containing the installed native binaries (`/usr/bin` for the
+Debian package). Both directories must already exist, and the workspace must be
+writable by the PHP and queue worker accounts and not publicly accessible.
+
+To customize the configuration file in your application, publish it:
+
+```sh
+php artisan vendor:publish --tag=pdf-tools-config
+```
+
+This creates `config/pdf-tools.php` with the following defaults:
+
+```php
+return [
+    'binary_directory' => env('PDF_TOOLS_BINARY_DIRECTORY', '/usr/local/bin'),
+    'workspace_directory' => env('PDF_TOOLS_WORKSPACE_DIRECTORY', storage_path('app/pdf-tools')),
+    'timeout' => env('PDF_TOOLS_TIMEOUT', 300),
+];
+```
+
+You can edit these defaults or keep them and set the environment variables.
+`timeout` is the processing timeout in seconds. Without overrides, create
+`storage/app/pdf-tools` during deployment.
+
+If your application caches configuration, rebuild the cache after changing
+`.env` or `config/pdf-tools.php`:
+
+```sh
+php artisan config:cache
+```
+
+Restart long-running queue workers after configuration changes so they use the
+updated settings. The client is registered as a singleton and reads its settings
+when first resolved.
+
+### Usage
 
 ```php
 use Mpa12\PdfTablesToJson\Laravel\PdfTablesToJson;
@@ -143,15 +185,58 @@ try {
 ```
 
 Constructor injection is also available: `\Mpa12\PdfTablesToJson\PdfTablesToJson $pdf`.
-Create `storage/app/pdf-tools` during deployment, or the configured workspace
-directory. The configuration publishing tag is `pdf-tools-config`. Use a queue
-for long-running operations; its timeout should exceed the processing timeout.
+Use a queue for long-running operations; its timeout should exceed the processing
+timeout.
 To test integration with an installed Laravel version, run `composer test:laravel`
 (or `vendor/bin/phpunit --testsuite laravel`). This optional smoke test checks explicit configuration,
 singleton resolution, Facade argument forwarding and result cleanup; it does not
 assert environment-derived defaults or config publishing. It reports a skip when
 Laravel is unavailable. Use `PDF_TOOLS_AUTOLOAD` explicitly if Laravel lives in
 another application's Composer dependencies.
+
+## Local development with Docker
+
+Docker Engine with the Compose plugin is sufficient; host PHP and Composer are
+not required. Local development and GitHub Actions use the same `Dockerfile`
+and `compose.yaml`: PHP 8.3, Composer 2, required PHP extensions, and Linux
+process-control utilities.
+
+Run from this repository's root:
+
+```sh
+# Linux: match the host account so generated files are not owned by root.
+export LOCAL_UID=$(id -u) LOCAL_GID=$(id -g)
+docker compose build --pull
+docker compose run --rm php composer install --prefer-dist --no-interaction
+docker compose run --rm php composer test
+docker compose run --rm php composer lint
+docker compose run --rm php sh docker/test-laravel.sh
+```
+
+The repository is bind-mounted at `/app`, so edits are available immediately;
+rebuild only when the Dockerfile changes. Dependencies are installed into the
+checkout's `vendor/` directory. Containers run as UID/GID 1000 by default;
+`LOCAL_UID` and `LOCAL_GID` override these values. No long-running service is
+needed for this library; `run --rm` removes each container when it exits.
+
+Additional development commands:
+
+```sh
+docker compose run --rm php composer test -- --filter test_forwards_operation_and_options
+docker compose run --rm php composer format
+docker compose run --rm php sh
+```
+
+The Laravel helper installs Laravel 12 in a temporary directory, runs the
+integration suite against this checkout through `PDF_TOOLS_AUTOLOAD`, and removes
+the temporary dependencies on exit. It leaves the checkout's Composer manifests
+and dependencies unchanged. Run `composer install` as above first.
+
+This is a development/test image, not a production image or a native OCR runtime.
+It does **not** contain the native PDF binaries, their libraries, or OCR models.
+Contract tests use fake executables. To process real PDFs inside a container,
+install the native tools and their runtime dependencies in that same container,
+and make input files and a writable private workspace available there.
 
 ## Code style
 
@@ -194,9 +279,10 @@ native atomic publication. On Linux with `/proc`, `posix_kill`, and `/bin/setsid
 the timeout test checks a descendant's readiness and termination, including zombies
 awaiting reaping. Unsupported capabilities and missing Laravel produce explicit skips.
 
-CI runs contract tests and formatting checks on PHP 8.3, then installs Laravel 12
-for the optional integration suite. CI-only Composer dependency changes are not
-committed to the repository.
+CI builds the same Docker Compose development image used locally, then runs
+contract tests, formatting checks, and Laravel 12 integration tests on PHP 8.3.
+Laravel dependencies are installed in a temporary directory, without changing
+the checkout's `composer.json`, `composer.lock`, or `vendor/`.
 
 ## Contributing
 

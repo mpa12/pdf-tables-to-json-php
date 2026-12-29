@@ -72,6 +72,12 @@ if ($operation === 'pdf_filter_table_pages' && $mode === 'empty') {
         $response['hasTables'] = true;
     }
 }
+if ($mode === 'example') {
+    $response['data'] = [['page' => 1, 'table' => [['Code', 'Units'], ['0012', '8']]]];
+    if ($operation === 'pdf_extract_tables_debug') {
+        file_put_contents($response['artifacts']->report, '{"retainedPages":1}');
+    }
+}
 switch ($mode) {
     case 'version': $response['protocolVersion'] = 2;
         break;

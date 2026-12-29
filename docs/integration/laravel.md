@@ -1,6 +1,8 @@
 # Laravel
 
-[Install the PHP package and native tools](1_installation.md) on every host that processes PDFs. Laravel discovers `PdfToolsServiceProvider` and registers the same PHP client as a singleton.
+**English** · [Русский](../ru/integration/laravel.md)
+
+[Install the PHP package and native tools](../getting-started/installation.md) on every host that processes PDFs. Laravel discovers `PdfToolsServiceProvider` and registers the same PHP client as a singleton.
 
 ## Configure the worker
 
@@ -14,7 +16,7 @@ PDF_TOOLS_TIMEOUT=300
 
 Without overrides, the client uses `/usr/local/bin`, `storage_path('app/pdf-tools')` and 300 seconds. Create the workspace root before resolving the client. Check write access as the queue worker, not just as the deployment account.
 
-To edit the defaults, publish the [configuration file](../config/pdf-tools.php). Skip this step if you use `.env`:
+To edit the defaults, publish the [configuration file](../../config/pdf-tools.php). Skip this step if you use `.env`:
 
 ```sh
 php artisan vendor:publish --tag=pdf-tools-config
@@ -24,7 +26,7 @@ If the application caches configuration, run `php artisan config:cache` after ch
 
 ## Inject the client into a job
 
-Pass a path the worker can read. Laravel injects the client into `handle()`. Set the [job timeout](5_errors.md#set-the-worker-timeout) above the total processing time.
+Pass a path the worker can read. Laravel injects the client into `handle()`. Set the [job timeout](../reference/error-codes.md#set-the-worker-timeout) above the total processing time.
 
 ```php
 use Mpa12\PdfTablesToJson\PdfTablesToJson;
@@ -62,4 +64,4 @@ try {
 }
 ```
 
-[Contents](0_start_here.md) · [Next: Development](7_development.md)
+[Contents](../README.md) · [Production and queues](production.md#queue-workers)

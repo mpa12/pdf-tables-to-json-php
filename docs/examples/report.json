@@ -1,0 +1,1074 @@
+{
+  "pages": [
+    {
+      "acceptedOcrCells": 12,
+      "adaptiveEvaluated": false,
+      "alignedSize": {
+        "height": 840,
+        "width": 1500
+      },
+      "changedRetryCells": 0,
+      "correctedTables": 0,
+      "coverage": {
+        "confirmedEmpty": 0,
+        "incomplete": 0,
+        "invalidWords": 0,
+        "missingText": 12,
+        "reliableNative": 0,
+        "uncertain": 0
+      },
+      "detectedCells": 12,
+      "dpi": 300,
+      "exportedCells": 12,
+      "exportedTables": 1,
+      "gridFallback": "tallMark",
+      "gridMethod": "fixed",
+      "gridPath": "full",
+      "kept": true,
+      "mappedWords": 0,
+      "nativeCells": 0,
+      "nativeDecisions": 0,
+      "noMappedWords": 0,
+      "ocrCalls": 12,
+      "ocrCells": 12,
+      "ocrRetries": 0,
+      "omittedNativeWords": 0,
+      "orientationTables": 1,
+      "probeCalls": 20,
+      "recognizedPaleCells": 0,
+      "reconstructed": true,
+      "recoveredPaleCells": 0,
+      "replacementCells": 0,
+      "retainedPage": 1,
+      "retriedCells": 0,
+      "rotationDegrees": 0.0,
+      "scanArtifacts": [],
+      "skippedCells": 0,
+      "skippedEmpty": 0,
+      "sourcePage": 1,
+      "status": "exported",
+      "tables": [
+        {
+          "cells": [
+            {
+              "accepted": true,
+              "artifact": null,
+              "attempts": [
+                {
+                  "belowConfidence": false,
+                  "crop": {
+                    "height": 70.0,
+                    "width": 142.0,
+                    "x": 315.0,
+                    "y": 145.0
+                  },
+                  "displayConfidence": 71.83890533447266,
+                  "doubtful": false,
+                  "inkCoverage": 1.0,
+                  "mode": "line",
+                  "preparation": "cleaned",
+                  "rawText": "Item",
+                  "retryReason": null,
+                  "score": 78.87917900085449,
+                  "words": [
+                    {
+                      "bounds": {
+                        "height": 40.0,
+                        "width": 112.0,
+                        "x": 330.0,
+                        "y": 160.0
+                      },
+                      "confidence": 71.83890533447266,
+                      "text": "Item"
+                    }
+                  ]
+                }
+              ],
+              "bounds": {
+                "height": 160.0,
+                "width": 570.5,
+                "x": 100.5,
+                "y": 100.5
+              },
+              "chosenAttempt": 0,
+              "colspan": 1,
+              "column": 1,
+              "coverage": "missingText",
+              "coverageReason": "inkWithoutWords",
+              "exportPosition": [
+                0,
+                0
+              ],
+              "finalText": "Item",
+              "id": "R1C1",
+              "mappedWords": 0,
+              "nativeRejected": false,
+              "nativeRejectionReason": null,
+              "nativeText": null,
+              "outcome": "accepted",
+              "pale": false,
+              "recovered": false,
+              "row": 1,
+              "rowspan": 1,
+              "source": "ocr"
+            },
+            {
+              "accepted": true,
+              "artifact": null,
+              "attempts": [
+                {
+                  "belowConfidence": false,
+                  "crop": {
+                    "height": 64.0,
+                    "width": 174.0,
+                    "x": 769.0,
+                    "y": 148.0
+                  },
+                  "displayConfidence": 94.4568862915039,
+                  "doubtful": false,
+                  "inkCoverage": 1.0,
+                  "mode": "line",
+                  "preparation": "cleaned",
+                  "rawText": "Boxes",
+                  "retryReason": null,
+                  "score": 95.84266380310059,
+                  "words": [
+                    {
+                      "bounds": {
+                        "height": 40.0,
+                        "width": 150.0,
+                        "x": 781.0,
+                        "y": 160.0
+                      },
+                      "confidence": 94.4568862915039,
+                      "text": "Boxes"
+                    }
+                  ]
+                }
+              ],
+              "bounds": {
+                "height": 160.0,
+                "width": 370.50000000000006,
+                "x": 671.0,
+                "y": 100.5
+              },
+              "chosenAttempt": 0,
+              "colspan": 1,
+              "column": 2,
+              "coverage": "missingText",
+              "coverageReason": "inkWithoutWords",
+              "exportPosition": [
+                0,
+                1
+              ],
+              "finalText": "Boxes",
+              "id": "R1C2",
+              "mappedWords": 0,
+              "nativeRejected": false,
+              "nativeRejectionReason": null,
+              "nativeText": null,
+              "outcome": "accepted",
+              "pale": false,
+              "recovered": false,
+              "row": 1,
+              "rowspan": 1,
+              "source": "ocr"
+            },
+            {
+              "accepted": true,
+              "artifact": null,
+              "attempts": [
+                {
+                  "belowConfidence": false,
+                  "crop": {
+                    "height": 156.0,
+                    "width": 356.0,
+                    "x": 1044.0,
+                    "y": 103.0
+                  },
+                  "displayConfidence": 95.81134033203125,
+                  "doubtful": false,
+                  "inkCoverage": 1.0,
+                  "mode": "block",
+                  "preparation": "cleaned",
+                  "rawText": "Units",
+                  "retryReason": null,
+                  "score": 96.85850524902344,
+                  "words": [
+                    {
+                      "bounds": {
+                        "height": 41.0,
+                        "width": 129.0,
+                        "x": 1157.0,
+                        "y": 159.0
+                      },
+                      "confidence": 95.81134033203125,
+                      "text": "Units"
+                    }
+                  ]
+                }
+              ],
+              "bounds": {
+                "height": 160.0,
+                "width": 360.0,
+                "x": 1041.5,
+                "y": 100.5
+              },
+              "chosenAttempt": 0,
+              "colspan": 1,
+              "column": 3,
+              "coverage": "missingText",
+              "coverageReason": "inkWithoutWords",
+              "exportPosition": [
+                0,
+                2
+              ],
+              "finalText": "Units",
+              "id": "R1C3",
+              "mappedWords": 0,
+              "nativeRejected": false,
+              "nativeRejectionReason": null,
+              "nativeText": null,
+              "outcome": "accepted",
+              "pale": false,
+              "recovered": false,
+              "row": 1,
+              "rowspan": 1,
+              "source": "ocr"
+            },
+            {
+              "accepted": true,
+              "artifact": null,
+              "attempts": [
+                {
+                  "belowConfidence": false,
+                  "crop": {
+                    "height": 68.0,
+                    "width": 210.0,
+                    "x": 281.0,
+                    "y": 306.0
+                  },
+                  "displayConfidence": 95.87189483642578,
+                  "doubtful": false,
+                  "inkCoverage": 1.0,
+                  "mode": "line",
+                  "preparation": "cleaned",
+                  "rawText": "Folders",
+                  "retryReason": null,
+                  "score": 96.90392178126744,
+                  "words": [
+                    {
+                      "bounds": {
+                        "height": 42.0,
+                        "width": 184.0,
+                        "x": 294.0,
+                        "y": 319.0
+                      },
+                      "confidence": 95.87189483642578,
+                      "text": "Folders"
+                    }
+                  ]
+                }
+              ],
+              "bounds": {
+                "height": 160.5,
+                "width": 570.5,
+                "x": 100.5,
+                "y": 260.5
+              },
+              "chosenAttempt": 0,
+              "colspan": 1,
+              "column": 1,
+              "coverage": "missingText",
+              "coverageReason": "inkWithoutWords",
+              "exportPosition": [
+                1,
+                0
+              ],
+              "finalText": "Folders",
+              "id": "R2C1",
+              "mappedWords": 0,
+              "nativeRejected": false,
+              "nativeRejectionReason": null,
+              "nativeText": null,
+              "outcome": "accepted",
+              "pale": false,
+              "recovered": false,
+              "row": 2,
+              "rowspan": 1,
+              "source": "ocr"
+            },
+            {
+              "accepted": true,
+              "artifact": null,
+              "attempts": [
+                {
+                  "belowConfidence": false,
+                  "crop": {
+                    "height": 73.0,
+                    "width": 94.0,
+                    "x": 809.0,
+                    "y": 303.0
+                  },
+                  "displayConfidence": 96.77511596679688,
+                  "doubtful": false,
+                  "inkCoverage": 1.0,
+                  "mode": "line",
+                  "preparation": "cleaned",
+                  "rawText": "24",
+                  "retryReason": null,
+                  "score": 97.58133697509766,
+                  "words": [
+                    {
+                      "bounds": {
+                        "height": 41.0,
+                        "width": 62.0,
+                        "x": 825.0,
+                        "y": 319.0
+                      },
+                      "confidence": 96.77511596679688,
+                      "text": "24"
+                    }
+                  ]
+                }
+              ],
+              "bounds": {
+                "height": 160.5,
+                "width": 370.50000000000006,
+                "x": 671.0,
+                "y": 260.5
+              },
+              "chosenAttempt": 0,
+              "colspan": 1,
+              "column": 2,
+              "coverage": "missingText",
+              "coverageReason": "inkWithoutWords",
+              "exportPosition": [
+                1,
+                1
+              ],
+              "finalText": "24",
+              "id": "R2C2",
+              "mappedWords": 0,
+              "nativeRejected": false,
+              "nativeRejectionReason": null,
+              "nativeText": null,
+              "outcome": "accepted",
+              "pale": false,
+              "recovered": false,
+              "row": 2,
+              "rowspan": 1,
+              "source": "ocr"
+            },
+            {
+              "accepted": true,
+              "artifact": null,
+              "attempts": [
+                {
+                  "belowConfidence": false,
+                  "crop": {
+                    "height": 74.0,
+                    "width": 124.0,
+                    "x": 1159.0,
+                    "y": 303.0
+                  },
+                  "displayConfidence": 96.15972900390625,
+                  "doubtful": false,
+                  "inkCoverage": 1.0,
+                  "mode": "line",
+                  "preparation": "cleaned",
+                  "rawText": "120",
+                  "retryReason": null,
+                  "score": 97.11979675292969,
+                  "words": [
+                    {
+                      "bounds": {
+                        "height": 42.0,
+                        "width": 92.0,
+                        "x": 1175.0,
+                        "y": 319.0
+                      },
+                      "confidence": 96.15972900390625,
+                      "text": "120"
+                    }
+                  ]
+                }
+              ],
+              "bounds": {
+                "height": 160.5,
+                "width": 360.0,
+                "x": 1041.5,
+                "y": 260.5
+              },
+              "chosenAttempt": 0,
+              "colspan": 1,
+              "column": 3,
+              "coverage": "missingText",
+              "coverageReason": "inkWithoutWords",
+              "exportPosition": [
+                1,
+                2
+              ],
+              "finalText": "120",
+              "id": "R2C3",
+              "mappedWords": 0,
+              "nativeRejected": false,
+              "nativeRejectionReason": null,
+              "nativeText": null,
+              "outcome": "accepted",
+              "pale": false,
+              "recovered": false,
+              "row": 2,
+              "rowspan": 1,
+              "source": "ocr"
+            },
+            {
+              "accepted": true,
+              "artifact": null,
+              "attempts": [
+                {
+                  "belowConfidence": false,
+                  "crop": {
+                    "height": 67.0,
+                    "width": 142.0,
+                    "x": 315.0,
+                    "y": 467.0
+                  },
+                  "displayConfidence": 96.92195892333984,
+                  "doubtful": false,
+                  "inkCoverage": 1.0,
+                  "mode": "line",
+                  "preparation": "cleaned",
+                  "rawText": "Pens",
+                  "retryReason": null,
+                  "score": 97.69146919250488,
+                  "words": [
+                    {
+                      "bounds": {
+                        "height": 41.0,
+                        "width": 116.0,
+                        "x": 328.0,
+                        "y": 480.0
+                      },
+                      "confidence": 96.92195892333984,
+                      "text": "Pens"
+                    }
+                  ]
+                }
+              ],
+              "bounds": {
+                "height": 160.5,
+                "width": 570.5,
+                "x": 100.5,
+                "y": 421.0
+              },
+              "chosenAttempt": 0,
+              "colspan": 1,
+              "column": 1,
+              "coverage": "missingText",
+              "coverageReason": "inkWithoutWords",
+              "exportPosition": [
+                2,
+                0
+              ],
+              "finalText": "Pens",
+              "id": "R3C1",
+              "mappedWords": 0,
+              "nativeRejected": false,
+              "nativeRejectionReason": null,
+              "nativeText": null,
+              "outcome": "accepted",
+              "pale": false,
+              "recovered": false,
+              "row": 3,
+              "rowspan": 1,
+              "source": "ocr"
+            },
+            {
+              "accepted": true,
+              "artifact": null,
+              "attempts": [
+                {
+                  "belowConfidence": false,
+                  "crop": {
+                    "height": 76.0,
+                    "width": 95.0,
+                    "x": 808.0,
+                    "y": 462.0
+                  },
+                  "displayConfidence": 96.57044982910156,
+                  "doubtful": false,
+                  "inkCoverage": 1.0,
+                  "mode": "line",
+                  "preparation": "cleaned",
+                  "rawText": "36",
+                  "retryReason": null,
+                  "score": 97.42783737182617,
+                  "words": [
+                    {
+                      "bounds": {
+                        "height": 42.0,
+                        "width": 61.0,
+                        "x": 825.0,
+                        "y": 479.0
+                      },
+                      "confidence": 96.57044982910156,
+                      "text": "36"
+                    }
+                  ]
+                }
+              ],
+              "bounds": {
+                "height": 160.5,
+                "width": 370.50000000000006,
+                "x": 671.0,
+                "y": 421.0
+              },
+              "chosenAttempt": 0,
+              "colspan": 1,
+              "column": 2,
+              "coverage": "missingText",
+              "coverageReason": "inkWithoutWords",
+              "exportPosition": [
+                2,
+                1
+              ],
+              "finalText": "36",
+              "id": "R3C2",
+              "mappedWords": 0,
+              "nativeRejected": false,
+              "nativeRejectionReason": null,
+              "nativeText": null,
+              "outcome": "accepted",
+              "pale": false,
+              "recovered": false,
+              "row": 3,
+              "rowspan": 1,
+              "source": "ocr"
+            },
+            {
+              "accepted": true,
+              "artifact": null,
+              "attempts": [
+                {
+                  "belowConfidence": false,
+                  "crop": {
+                    "height": 76.0,
+                    "width": 127.0,
+                    "x": 1157.0,
+                    "y": 462.0
+                  },
+                  "displayConfidence": 96.41259765625,
+                  "doubtful": false,
+                  "inkCoverage": 1.0,
+                  "mode": "line",
+                  "preparation": "cleaned",
+                  "rawText": "360",
+                  "retryReason": null,
+                  "score": 97.3094482421875,
+                  "words": [
+                    {
+                      "bounds": {
+                        "height": 42.0,
+                        "width": 93.0,
+                        "x": 1174.0,
+                        "y": 479.0
+                      },
+                      "confidence": 96.41259765625,
+                      "text": "360"
+                    }
+                  ]
+                }
+              ],
+              "bounds": {
+                "height": 160.5,
+                "width": 360.0,
+                "x": 1041.5,
+                "y": 421.0
+              },
+              "chosenAttempt": 0,
+              "colspan": 1,
+              "column": 3,
+              "coverage": "missingText",
+              "coverageReason": "inkWithoutWords",
+              "exportPosition": [
+                2,
+                2
+              ],
+              "finalText": "360",
+              "id": "R3C3",
+              "mappedWords": 0,
+              "nativeRejected": false,
+              "nativeRejectionReason": null,
+              "nativeText": null,
+              "outcome": "accepted",
+              "pale": false,
+              "recovered": false,
+              "row": 3,
+              "rowspan": 1,
+              "source": "ocr"
+            },
+            {
+              "accepted": true,
+              "artifact": null,
+              "attempts": [
+                {
+                  "belowConfidence": false,
+                  "crop": {
+                    "height": 156.0,
+                    "width": 566.0,
+                    "x": 103.0,
+                    "y": 584.0
+                  },
+                  "displayConfidence": 95.79415893554688,
+                  "doubtful": false,
+                  "inkCoverage": 1.0,
+                  "mode": "block",
+                  "preparation": "cleaned",
+                  "rawText": "Clips",
+                  "retryReason": null,
+                  "score": 96.84561920166016,
+                  "words": [
+                    {
+                      "bounds": {
+                        "height": 51.0,
+                        "width": 122.0,
+                        "x": 324.0,
+                        "y": 640.0
+                      },
+                      "confidence": 95.79415893554688,
+                      "text": "Clips"
+                    }
+                  ]
+                }
+              ],
+              "bounds": {
+                "height": 160.0,
+                "width": 570.5,
+                "x": 100.5,
+                "y": 581.5
+              },
+              "chosenAttempt": 0,
+              "colspan": 1,
+              "column": 1,
+              "coverage": "missingText",
+              "coverageReason": "inkWithoutWords",
+              "exportPosition": [
+                3,
+                0
+              ],
+              "finalText": "Clips",
+              "id": "R4C1",
+              "mappedWords": 0,
+              "nativeRejected": false,
+              "nativeRejectionReason": null,
+              "nativeText": null,
+              "outcome": "accepted",
+              "pale": false,
+              "recovered": false,
+              "row": 4,
+              "rowspan": 1,
+              "source": "ocr"
+            },
+            {
+              "accepted": true,
+              "artifact": null,
+              "attempts": [
+                {
+                  "belowConfidence": false,
+                  "crop": {
+                    "height": 73.0,
+                    "width": 94.0,
+                    "x": 808.0,
+                    "y": 624.0
+                  },
+                  "displayConfidence": 96.2549819946289,
+                  "doubtful": false,
+                  "inkCoverage": 1.0,
+                  "mode": "line",
+                  "preparation": "cleaned",
+                  "rawText": "48",
+                  "retryReason": null,
+                  "score": 97.19123649597168,
+                  "words": [
+                    {
+                      "bounds": {
+                        "height": 41.0,
+                        "width": 62.0,
+                        "x": 824.0,
+                        "y": 640.0
+                      },
+                      "confidence": 96.2549819946289,
+                      "text": "48"
+                    }
+                  ]
+                }
+              ],
+              "bounds": {
+                "height": 160.0,
+                "width": 370.50000000000006,
+                "x": 671.0,
+                "y": 581.5
+              },
+              "chosenAttempt": 0,
+              "colspan": 1,
+              "column": 2,
+              "coverage": "missingText",
+              "coverageReason": "inkWithoutWords",
+              "exportPosition": [
+                3,
+                1
+              ],
+              "finalText": "48",
+              "id": "R4C2",
+              "mappedWords": 0,
+              "nativeRejected": false,
+              "nativeRejectionReason": null,
+              "nativeText": null,
+              "outcome": "accepted",
+              "pale": false,
+              "recovered": false,
+              "row": 4,
+              "rowspan": 1,
+              "source": "ocr"
+            },
+            {
+              "accepted": true,
+              "artifact": null,
+              "attempts": [
+                {
+                  "belowConfidence": false,
+                  "crop": {
+                    "height": 73.0,
+                    "width": 126.0,
+                    "x": 1157.0,
+                    "y": 624.0
+                  },
+                  "displayConfidence": 96.85838317871094,
+                  "doubtful": false,
+                  "inkCoverage": 1.0,
+                  "mode": "line",
+                  "preparation": "cleaned",
+                  "rawText": "960",
+                  "retryReason": null,
+                  "score": 97.64378433227539,
+                  "words": [
+                    {
+                      "bounds": {
+                        "height": 41.0,
+                        "width": 94.0,
+                        "x": 1173.0,
+                        "y": 640.0
+                      },
+                      "confidence": 96.85838317871094,
+                      "text": "960"
+                    }
+                  ]
+                }
+              ],
+              "bounds": {
+                "height": 160.0,
+                "width": 360.0,
+                "x": 1041.5,
+                "y": 581.5
+              },
+              "chosenAttempt": 0,
+              "colspan": 1,
+              "column": 3,
+              "coverage": "missingText",
+              "coverageReason": "inkWithoutWords",
+              "exportPosition": [
+                3,
+                2
+              ],
+              "finalText": "960",
+              "id": "R4C3",
+              "mappedWords": 0,
+              "nativeRejected": false,
+              "nativeRejectionReason": null,
+              "nativeText": null,
+              "outcome": "accepted",
+              "pale": false,
+              "recovered": false,
+              "row": 4,
+              "rowspan": 1,
+              "source": "ocr"
+            }
+          ],
+          "columns": 3,
+          "exportIndex": 0,
+          "group": 0,
+          "id": "T1",
+          "orientation": {
+            "abstentions": 2,
+            "agreement": 1.0,
+            "boundsPt": {
+              "height": 153.84,
+              "width": 312.23999999999995,
+              "x": 24.119999999999997,
+              "y": 24.119999999999997
+            },
+            "correctionCW": 0,
+            "elapsedMs": 693.809399,
+            "group": 0,
+            "method": "ocr",
+            "nativeReason": "noNativeWords",
+            "nativeSamples": [],
+            "probeCalls": 20,
+            "probes": [
+              {
+                "axis": "horizontal",
+                "calls": 2,
+                "cellId": "R4C1",
+                "cellIndex": 9,
+                "crop": {
+                  "height": 156.0,
+                  "width": 566.0,
+                  "x": 103.0,
+                  "y": 584.0
+                },
+                "reason": "decisive",
+                "scores": [
+                  95.0324205955155,
+                  null,
+                  35.8011207424349,
+                  null
+                ],
+                "voteCW": 0
+              },
+              {
+                "axis": "horizontal",
+                "calls": 2,
+                "cellId": "R1C3",
+                "cellIndex": 2,
+                "crop": {
+                  "height": 156.0,
+                  "width": 356.0,
+                  "x": 1044.0,
+                  "y": 103.0
+                },
+                "reason": "decisive",
+                "scores": [
+                  96.24696065324926,
+                  null,
+                  61.39024211056108,
+                  null
+                ],
+                "voteCW": 0
+              },
+              {
+                "axis": "unknown",
+                "calls": 4,
+                "cellId": "R3C2",
+                "cellIndex": 7,
+                "crop": {
+                  "height": 156.0,
+                  "width": 366.0,
+                  "x": 674.0,
+                  "y": 424.0
+                },
+                "reason": "weak",
+                "scores": [
+                  70.7543228018213,
+                  44.798395706879624,
+                  29.231074956136414,
+                  37.27998748840518
+                ],
+                "voteCW": null
+              },
+              {
+                "axis": "horizontal",
+                "calls": 2,
+                "cellId": "R2C1",
+                "cellIndex": 3,
+                "crop": {
+                  "height": 156.0,
+                  "width": 566.0,
+                  "x": 103.0,
+                  "y": 263.0
+                },
+                "reason": "decisive",
+                "scores": [
+                  95.12105211579755,
+                  null,
+                  42.3896379880903,
+                  null
+                ],
+                "voteCW": 0
+              },
+              {
+                "axis": "horizontal",
+                "calls": 4,
+                "cellId": "R4C3",
+                "cellIndex": 11,
+                "crop": {
+                  "height": 156.0,
+                  "width": 356.0,
+                  "x": 1044.0,
+                  "y": 584.0
+                },
+                "reason": "ambiguous",
+                "scores": [
+                  83.51216426510528,
+                  49.673108454136056,
+                  83.33624697106094,
+                  36.57023231302479
+                ],
+                "voteCW": null
+              },
+              {
+                "axis": "horizontal",
+                "calls": 2,
+                "cellId": "R1C2",
+                "cellIndex": 1,
+                "crop": {
+                  "height": 156.0,
+                  "width": 366.0,
+                  "x": 674.0,
+                  "y": 103.0
+                },
+                "reason": "decisive",
+                "scores": [
+                  92.2737910282454,
+                  null,
+                  47.869079663266255,
+                  null
+                ],
+                "voteCW": 0
+              },
+              {
+                "axis": "horizontal",
+                "calls": 2,
+                "cellId": "R3C1",
+                "cellIndex": 6,
+                "crop": {
+                  "height": 156.0,
+                  "width": 566.0,
+                  "x": 103.0,
+                  "y": 424.0
+                },
+                "reason": "decisive",
+                "scores": [
+                  95.7700642592024,
+                  null,
+                  21.79144141567807,
+                  null
+                ],
+                "voteCW": 0
+              },
+              {
+                "axis": "horizontal",
+                "calls": 2,
+                "cellId": "R2C3",
+                "cellIndex": 5,
+                "crop": {
+                  "height": 156.0,
+                  "width": 356.0,
+                  "x": 1044.0,
+                  "y": 263.0
+                },
+                "reason": "decisive",
+                "scores": [
+                  84.05248094562869,
+                  null,
+                  45.892623416738765,
+                  null
+                ],
+                "voteCW": 0
+              }
+            ],
+            "reason": "ocrConsensus",
+            "reliableVotes": 6,
+            "samples": 8,
+            "status": "upright",
+            "votes": [
+              6,
+              0,
+              0,
+              0
+            ]
+          },
+          "physicalCells": 12,
+          "rows": 4,
+          "structure": "strong"
+        }
+      ],
+      "textLayer": {
+        "assigned": {
+          "blank": 0,
+          "duplicates": 0,
+          "invalidBoxes": 0,
+          "invalidUtf8": 0,
+          "outsidePage": 0,
+          "overlaps": 0,
+          "quality": "absent",
+          "replacement": 0,
+          "usable": 0
+        },
+        "page": {
+          "blank": 0,
+          "duplicates": 0,
+          "invalidBoxes": 0,
+          "invalidUtf8": 0,
+          "outsidePage": 0,
+          "overlaps": 0,
+          "quality": "absent",
+          "replacement": 0,
+          "usable": 0
+        }
+      },
+      "textMode": "automatic",
+      "textSource": "ocr",
+      "undeterminedTables": 0,
+      "uprightTables": 1
+    }
+  ],
+  "acceptedOcrCells": 12,
+  "changedRetryCells": 0,
+  "correctedTables": 0,
+  "coverage": {
+    "confirmedEmpty": 0,
+    "incomplete": 0,
+    "invalidWords": 0,
+    "missingText": 12,
+    "reliableNative": 0,
+    "uncertain": 0
+  },
+  "detectedCells": 12,
+  "elapsedMs": 1251.048103,
+  "exportedCells": 12,
+  "exportedPages": 1,
+  "exportedTables": 1,
+  "fallbackPages": 1,
+  "fullPages": 1,
+  "input": "document.pdf",
+  "lightPages": 0,
+  "mappedWords": 0,
+  "nativeCells": 0,
+  "nativeDecisions": 0,
+  "noMappedWords": 0,
+  "ocrCalls": 12,
+  "ocrCells": 12,
+  "ocrRetries": 0,
+  "omittedNativeWords": 0,
+  "orientationTables": 1,
+  "probeCalls": 20,
+  "recognizedPaleCells": 0,
+  "recoveredPaleCells": 0,
+  "rejectedPages": 0,
+  "replacementCells": 0,
+  "retainedEmptyPages": 0,
+  "retainedPages": 1,
+  "retriedCells": 0,
+  "skippedCells": 0,
+  "skippedEmpty": 0,
+  "sourcePages": 1,
+  "textSourcePages": {
+    "mixed": 0,
+    "native": 0,
+    "none": 0,
+    "ocr": 1
+  },
+  "undeterminedTables": 0,
+  "uprightTables": 1
+}

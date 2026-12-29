@@ -1,5 +1,7 @@
 # Errors and timeouts
 
+**English** · [Русский](../ru/reference/error-codes.md)
+
 Invalid constructor settings and out-of-range options such as `workers: 0` throw `InvalidArgumentException`. Once execution begins, the client reports failures through `Mpa12\PdfTablesToJson\Exception\OperationException`. This includes input and output path checks.
 
 ```php
@@ -25,13 +27,16 @@ Read `getMessage()` for details. `stdout` can contain document text and `stderr`
 
 | Code | What to check |
 |---|---|
+| `invalid_request` | Check the worker’s binary directory and [verify debug compatibility](compatibility.md#check-debug-compatibility). |
 | `invalid_argument` | Can the worker read the input? Is the destination outside the workspace root with a writable parent? |
 | `execution_failed` | Check the executable name, permissions and resolved location under the configured binary directory. Check workspace permissions and free space. |
 | `invalid_response` | Check that stdout contains one version-1 JSON response, not log messages. Verify the exit status and that the reported files exist within the allowed paths. |
+| `invalid_input` | The native adapter could not read the file. Check whether it disappeared after PHP validated it. |
+| `processing_error` | Check the PDF, OCR models, free space and protected stderr for a native worker or publication failure. |
 | `output_exists` | Choose a new path. A previous attempt may already have published a file. |
 | `timeout` | Compare processing time with the client timeout. Check CPU and memory use with concurrent jobs. |
 
-Native tools can return other codes. The client preserves the code and message from a valid [native error response](https://github.com/mpa12/pdf-tables-to-json/blob/main/docs/3_cli_json_protocol.md).
+Native tools can return other codes. The client preserves the code and message from a valid [native error response](https://github.com/mpa12/pdf-tables-to-json/blob/d4991b526739d4d99484743644f1550660bd543b/docs/reference/json-protocol.md).
 
 ## Set the worker timeout
 
@@ -41,4 +46,4 @@ On Linux with `/bin/setsid` and `posix_kill`, the client starts a separate proce
 
 Use trusted binaries and restrict write access to the workspace root. The client checks file paths but does not sandbox executables. Use a container or cgroup if you need to stop all descendants together.
 
-[Contents](0_start_here.md) · [Next: Laravel](6_laravel.md)
+[Contents](../README.md) · [Next: Laravel](../integration/laravel.md)

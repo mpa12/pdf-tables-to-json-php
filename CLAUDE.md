@@ -28,6 +28,10 @@ Tests use PHPUnit 12.5 and fake native executables; they do not prove native OCR
 
 Formatting uses Pint's Laravel preset in `pint.json`. Match the surrounding code's style.
 
+## Documentation languages
+
+Update English and Russian pages together. Pair `README.md` with `README.ru.md` and mirror each English `docs/<path>.md` under `docs/ru/<path>.md`. Keep the language switch directly below the title and use the reader's language for internal links and heading anchors. Keep code, commands and JSON examples identical. Share the PHP scripts, images, PDFs and JSON files rather than copying them.
+
 ## Architecture and contracts
 
 This is a Symfony Process client, not FFI and not a Docker launcher. PHP and native binaries must share a filesystem. Laravel only configures and binds the same client.
@@ -40,8 +44,8 @@ This is a Symfony Process client, not FFI and not a Docker launcher. PHP and nat
 
 Each call owns a private workspace with strict response/artifact containment checks. Successful calls return an `OperationResult`; callers explicitly invoke `cleanup()` to remove workspace artifacts. Caller-supplied output survives cleanup; failures clean the workspace. Do not rely on destructors for cleanup.
 
-The native version-1 JSON adapter is the integration boundary. Stdout must contain a single response envelope; diagnostics are on stderr. `artifacts` is a JSON object, including when empty. `hasTables` is operation-dependent: detector/debug check whether any pages were retained, whereas fast/export use nonempty exported data. Debug always returns `report`, `pdf` and `json` artifacts. No-table detection can succeed without an output artifact. JSON `page` is the 1-based retained-page index, not the original PDF page number.
+The native version-1 JSON adapter is the integration boundary. Stdout must contain a single response envelope; diagnostics are on stderr. `artifacts` is a JSON object, including when empty. `hasTables` is operation-dependent: detector/debug check whether any pages were retained, whereas fast/export use nonempty exported data. Debug always returns `report`, `pdf` and `json` artifacts. No-table detection can succeed without an output artifact. JSON `page` is 1-based: fast/debug count retained pages, while text-layer export counts pages in its input PDF.
 
 Adding options or operations requires coordinated changes in the separate native repository (positional/core validation, protocol allowlists, argument mapping, response/artifact mapping) and this package's public methods, validation and tests. Do not change only one side of the contract.
 
-See `README.md` for setup, API, security and testing, and the native repository's [protocol documentation](https://github.com/mpa12/pdf-tables-to-json/blob/main/docs/3_cli_json_protocol.md) for the wire contract.
+Use [docs/reference/api.md](docs/reference/api.md) for PHP signatures, request-to-artifact mapping, array shapes and invariants. Follow the [source and test map](docs/development/README.md#source-and-test-map) when changing behavior. Keep the matrix and examples aligned with both clients and binaries. The [sample scan and trace](docs/examples/README.md) use synthetic data; never substitute private PDFs or debug reports. See the native repository's [protocol documentation](https://github.com/mpa12/pdf-tables-to-json/blob/d4991b526739d4d99484743644f1550660bd543b/docs/reference/json-protocol.md) for the wire contract.

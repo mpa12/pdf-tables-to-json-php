@@ -8,7 +8,7 @@ Use `mpa12/pdf-tables-to-json` to read tables from PDFs with visible cell border
 |---|---|---|
 | A scan or a mix of scans and text | `extractTables()` | [Install the tools and run your first extraction](1_installation.md) |
 | A PDF with selectable text | `extractTablesFromTextLayer()` | [Export without OCR](2_extraction.md) |
-| Missing tables or unreadable cells | `extractTablesDebug()` | [Inspect intermediate PDFs](2_extraction.md#inspect-a-scan) |
+| Missing tables or unreadable cells | `extractTablesDebug()` | [Inspect the debug trace](2_extraction.md#inspect-a-scan) |
 | A searchable PDF or just the pages with grids | `addTextLayer()` or `filterTablePages()` | [Choose an operation and its options](3_operations.md) |
 
 ## Integration guides

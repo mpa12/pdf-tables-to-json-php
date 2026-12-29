@@ -40,9 +40,13 @@ final class PdfTablesToJson
         return $this->execute('pdf_extract_tables', $input, null, ['workers' => $workers]);
     }
 
-    public function extractTablesDebug(string $input): OperationResult
+    public function extractTablesDebug(string $input, string $textMode = 'auto'): OperationResult
     {
-        return $this->execute('pdf_extract_tables_debug', $input);
+        if (! in_array($textMode, ['auto', 'native'], true)) {
+            throw new \InvalidArgumentException('Text mode must be auto or native.');
+        }
+
+        return $this->execute('pdf_extract_tables_debug', $input, null, ['textMode' => $textMode]);
     }
 
     public function enhanceContrast(string $input, ?string $output = null, int $threshold = 180): OperationResult
@@ -244,15 +248,13 @@ final class PdfTablesToJson
             if (! isset($response->hasTables, $response->data)) {
                 throw new \UnexpectedValueException('Debug requires hasTables and data.');
             }
-            $empty = $response->hasTables === false;
-            $required = $empty ? ['contrast', 'denoise', 'rotated'] : ['contrast', 'denoise', 'rotated', 'detected', 'textLayer', 'json'];
-            foreach ($required as $name) {
+            foreach (['report', 'pdf', 'json'] as $name) {
                 if (! isset($artifacts[$name])) {
                     throw new \UnexpectedValueException("Missing debug artifact: {$name}");
                 }
             }
-            if ($empty && (($response->data ?? null) !== [] || count($artifacts) !== 3)) {
-                throw new \UnexpectedValueException('Empty debug detection requires empty data and exactly three preprocessing artifacts.');
+            if (! $response->hasTables && $response->data !== []) {
+                throw new \UnexpectedValueException('Empty debug detection requires empty data.');
             }
         }
         if (in_array($operation, ['pdf_enhance_contrast', 'pdf_denoise', 'pdf_deskew', 'pdf_highlight_lines', 'pdf_filter_table_pages', 'pdf_add_text_layer'], true)

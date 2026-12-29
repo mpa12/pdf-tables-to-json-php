@@ -7,7 +7,7 @@ All nine methods take a readable PDF path (`string $input`) first and return an 
 | Method | After `$input` | Result |
 |---|---|---|
 | `extractTables` | `int $workers = 2` (1–32) | Table array and temporary JSON file |
-| `extractTablesDebug` | None | Table array and [intermediate files](2_extraction.md#inspect-a-scan) |
+| `extractTablesDebug` | `string $textMode = 'auto'` (`auto` or `native`) | Table array and [debug trace](2_extraction.md#inspect-a-scan) |
 | `extractTablesFromTextLayer` | `?string $output = null` | Table array and JSON file, without OCR |
 
 `workers` controls parallelism within one extraction. If several queue jobs run at once, account for the workers each job starts.

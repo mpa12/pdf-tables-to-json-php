@@ -23,7 +23,7 @@ final class PdfTablesToJsonOperationsTest extends FilesystemTestCase
         self::assertSame($hasData ? [['operation' => $binary, 'options' => $options]] : [], $result->data(), 'Exact returned data');
         self::assertSame(in_array($method, ['filterTablePages', 'extractTablesDebug'], true) ? true : null, $result->hasTables(), 'Table flag');
         if ($method === 'extractTablesDebug') {
-            self::assertSame(['contrast', 'denoise', 'rotated', 'detected', 'textLayer', 'json'], array_keys($result->artifacts()), 'Exact debug keys');
+            self::assertSame(['report', 'pdf', 'json'], array_keys($result->artifacts()), 'Exact debug keys');
         }
     }
 
@@ -31,7 +31,8 @@ final class PdfTablesToJsonOperationsTest extends FilesystemTestCase
     {
         return [
             'process defaults' => ['extractTables', 'pdf_extract_tables', [], ['workers' => 2], true],
-            'debug defaults' => ['extractTablesDebug', 'pdf_extract_tables_debug', [], [], false],
+            'debug defaults' => ['extractTablesDebug', 'pdf_extract_tables_debug', [], ['textMode' => 'auto'], true],
+            'debug native' => ['extractTablesDebug', 'pdf_extract_tables_debug', ['native'], ['textMode' => 'native'], true],
             'contrast defaults' => ['enhanceContrast', 'pdf_enhance_contrast', [], ['threshold' => 180], false],
             'denoise defaults' => ['denoise', 'pdf_denoise', [], ['maxArea' => 4, 'threshold' => 245], false],
             'rotate defaults' => ['deskew', 'pdf_deskew', [], [], false],
@@ -80,6 +81,7 @@ final class PdfTablesToJsonOperationsTest extends FilesystemTestCase
     {
         return [
             'workers low' => ['extractTables', [0]], 'workers high' => ['extractTables', [33]],
+            'debug mode' => ['extractTablesDebug', ['ocr']],
             'contrast threshold' => ['enhanceContrast', [null, 256]],
             'denoise area low' => ['denoise', [null, 0]], 'denoise area high' => ['denoise', [null, 1001]],
             'denoise threshold' => ['denoise', [null, 4, 0]],

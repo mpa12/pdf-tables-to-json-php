@@ -8,7 +8,7 @@ Each successful call returns an `OperationResult` that owns a private workspace.
 |---|---|
 | `data()` | Table array, or `[]` if the operation returned no data |
 | `hasTables()` | Whether detection kept pages (filter/debug) or export produced tables (fast/text-layer). `null` if the field is absent. |
-| `artifacts()` | Map of artifact keys such as `output` or `rotated` to absolute paths, or `[]` |
+| `artifacts()` | Map of artifact keys such as `output` or `report` to absolute paths, or `[]` |
 | `outputPath()` | The `output` path or `null`. Debug files have separate names. |
 | `workspaceDirectory()` | Absolute path to this call's temporary directory |
 | `toArray()` | Successful response including status, protocol version, artifacts and any reported `data` and `hasTables` fields |

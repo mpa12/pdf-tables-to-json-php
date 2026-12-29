@@ -52,13 +52,12 @@ try {
 
 | Artifact | What to check |
 |---|---|
-| `contrast` | Are pale borders still visible? |
-| `denoise` | Did small characters or punctuation disappear? |
-| `rotated` | Are the grid lines horizontal and vertical? |
-| `detected` | Did the detector keep the expected pages? |
-| `textLayer` | Can you copy the expected words from each cell? |
-| `json` | Do the rows match the grid? |
+| `report` | Which source pages passed detection? How did the extractor read each cell? |
+| `pdf` | Does the annotated result match the original grid? |
+| `json` | Do the exported rows match `data()`? |
 
-If no pages match, you get only the first three files, `hasTables() === false` and `data() === []`. If the detector keeps pages, `hasTables()` is `true` even when export yields `[]`. Check `data()` to decide whether to import rows. Debug OCR can differ from fast extraction.
+The three files are available even if no pages match (`hasTables() === false`, `data() === []`). A page can pass detection without producing any cells, so check `data()` before importing rows.
+
+By default, debug runs the same extraction as `extractTables($input, 1)`. To inspect only existing PDF words without OCR, use `extractTablesDebug($input, 'native')`. The other diagnostic PDFs are beside the report. Keep this directory private: it contains original pages and discarded readings.
 
 [Contents](0_start_here.md) · [Native export format](https://github.com/mpa12/pdf-tables-to-json/blob/main/docs/9_table_export.md) · [Next: Operations](3_operations.md)

@@ -42,15 +42,18 @@ $response = ['protocolVersion' => 1, 'status' => 'ok', 'artifacts' => (object) [
 if ($operation === 'pdf_filter_table_pages' && $mode === 'empty') {
     $response['hasTables'] = false;
 } elseif ($operation === 'pdf_extract_tables_debug') {
-    $response['hasTables'] = $mode !== 'empty';
-    $response['data'] = [];
+    $response['hasTables'] = ! in_array($mode, ['empty', 'inconsistentdebug'], true);
+    $response['data'] = in_array($mode, ['empty', 'retainedempty'], true) ? [] : [['operation' => $operation, 'options' => $request['options']]];
     if ($mode === 'missingdebugdata') {
         unset($response['data']);
     }
     if ($mode === 'missingdebugbool') {
         unset($response['hasTables']);
     }
-    foreach ($mode === 'empty' ? ['contrast', 'denoise', 'rotated'] : ['contrast', 'denoise', 'rotated', 'detected', 'textLayer', 'json'] as $name) {
+    foreach (['report', 'pdf', 'json'] as $name) {
+        if ($mode === 'missingdebug'.$name) {
+            continue;
+        }
         $file = $request['workspace'].'/'.$name;
         file_put_contents($file, $name);
         $response['artifacts']->$name = $file;

@@ -17,7 +17,7 @@ final class PdfTablesToJsonProtocolTest extends FilesystemTestCase
         $result = $client->$method($input);
         self::assertSame([], $result->data(), 'Empty data');
         self::assertSame($method === 'extractTablesFromTextLayer' ? null : false, $result->hasTables(), 'Empty table flag');
-        self::assertSame($method === 'extractTablesDebug' ? ['contrast', 'denoise', 'rotated'] : [], array_keys($result->artifacts()), 'Exact empty artifact keys');
+        self::assertSame($method === 'extractTablesDebug' ? ['report', 'pdf', 'json'] : [], array_keys($result->artifacts()), 'Exact empty artifact keys');
         self::assertNull($result->outputPath(), 'No output');
     }
 
@@ -28,11 +28,20 @@ final class PdfTablesToJsonProtocolTest extends FilesystemTestCase
         }
     }
 
+    public function test_debug_can_retain_a_page_without_exporting_cells(): void
+    {
+        [$client, $input] = $this->fixture('retainedempty');
+        $result = $client->extractTablesDebug($input);
+        self::assertTrue($result->hasTables());
+        self::assertSame([], $result->data());
+        self::assertSame(['report', 'pdf', 'json'], array_keys($result->artifacts()));
+    }
+
     #[DataProvider('invalidResponses')]
     public function test_rejects_failed_or_invalid_response_and_cleans_workspace(string $mode): void
     {
         [$client, $input] = $this->fixture($mode);
-        $debug = str_starts_with($mode, 'missingdebug');
+        $debug = str_contains($mode, 'debug');
         try {
             $debug ? $client->extractTablesDebug($input) : $client->deskew($input);
             self::fail('Expected response to be rejected.');
@@ -48,7 +57,7 @@ final class PdfTablesToJsonProtocolTest extends FilesystemTestCase
 
     public static function invalidResponses(): iterable
     {
-        foreach (['error', 'malformed', 'version', 'floatversion', 'status', 'arrayartifacts', 'datashape', 'boolshape', 'nullbool', 'relative', 'outside', 'missing', 'noise', 'exitstatus', 'missingdebugdata', 'missingdebugbool'] as $mode) {
+        foreach (['error', 'malformed', 'version', 'floatversion', 'status', 'arrayartifacts', 'datashape', 'boolshape', 'nullbool', 'relative', 'outside', 'missing', 'noise', 'exitstatus', 'missingdebugdata', 'missingdebugbool', 'missingdebugreport', 'missingdebugpdf', 'missingdebugjson', 'inconsistentdebug'] as $mode) {
             yield $mode => [$mode];
         }
     }

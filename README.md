@@ -66,7 +66,7 @@ Upgrade the client and native tools together. This client requires the `pdf_` co
 | Method | Native command | Parameters after `string $input` |
 |---|---|---|
 | `extractTables` | `pdf_extract_tables` | `int $workers = 2` (1–32) |
-| `extractTablesDebug` | `pdf_extract_tables_debug` | — |
+| `extractTablesDebug` | `pdf_extract_tables_debug` | `string $textMode = 'auto'` (`auto` or `native`) |
 | `enhanceContrast` | `pdf_enhance_contrast` | `?string $output = null, int $threshold = 180` (0–255) |
 | `denoise` | `pdf_denoise` | `?string $output = null, int $maxArea = 4, int $threshold = 245` (1–1000; 1–255) |
 | `deskew` | `pdf_deskew` | `?string $output = null` |
@@ -84,9 +84,12 @@ preserves an empty `artifacts` value as an object `{}`. `workspaceDirectory()`
 returns the result's workspace directory.
 
 For `filterTablePages`, finding no tables is a successful result:
-`hasTables() === false`, with no artifacts. In this case, `extractTablesDebug`
-returns empty data and only `contrast`, `denoise`, and `rotated` artifacts;
-when tables are found, it also returns `detected`, `textLayer`, and `json`.
+`hasTables() === false`, with no artifacts.
+
+`extractTablesDebug()` runs the one-worker extractor. Use `auto` to allow OCR
+or `native` to read only existing PDF words. The [debug trace](docs/2_extraction.md#inspect-a-scan)
+always includes `report`, `pdf` and `json`, even if no pages pass detection.
+Upgrade the native tools and client together: the previous stage files are no longer returned.
 
 ```php
 $result = $pdf->deskew('/data/input.pdf', '/data/rotated.pdf');

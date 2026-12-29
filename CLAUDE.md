@@ -40,7 +40,7 @@ This is a Symfony Process client, not FFI and not a Docker launcher. PHP and nat
 
 Each call owns a private workspace with strict response/artifact containment checks. Successful calls return an `OperationResult`; callers explicitly invoke `cleanup()` to remove workspace artifacts. Caller-supplied output survives cleanup; failures clean the workspace. Do not rely on destructors for cleanup.
 
-The native version-1 JSON adapter is the integration boundary. Stdout must contain a single response envelope; diagnostics are on stderr. `artifacts` is a JSON object, including when empty. `hasTables` is operation-dependent: detector/debug use retained-page artifact existence, whereas fast/export use nonempty exported data. No-table detection can succeed without an output artifact. JSON `page` is the 1-based retained-page index, not the original PDF page number.
+The native version-1 JSON adapter is the integration boundary. Stdout must contain a single response envelope; diagnostics are on stderr. `artifacts` is a JSON object, including when empty. `hasTables` is operation-dependent: detector/debug check whether any pages were retained, whereas fast/export use nonempty exported data. Debug always returns `report`, `pdf` and `json` artifacts. No-table detection can succeed without an output artifact. JSON `page` is the 1-based retained-page index, not the original PDF page number.
 
 Adding options or operations requires coordinated changes in the separate native repository (positional/core validation, protocol allowlists, argument mapping, response/artifact mapping) and this package's public methods, validation and tests. Do not change only one side of the contract.
 

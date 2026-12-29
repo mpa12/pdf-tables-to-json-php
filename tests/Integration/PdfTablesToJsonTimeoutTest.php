@@ -7,9 +7,7 @@ namespace Mpa12\PdfTablesToJson\Tests\Integration;
 use Mpa12\PdfTablesToJson\Exception\OperationException;
 use Mpa12\PdfTablesToJson\PdfTablesToJson;
 use Mpa12\PdfTablesToJson\Tests\Support\FilesystemTestCase;
-use PHPUnit\Framework\Attributes\CoversNothing;
 
-#[CoversNothing]
 final class PdfTablesToJsonTimeoutTest extends FilesystemTestCase
 {
     public function test_timeout_cleans_workspace(): void

@@ -17,8 +17,12 @@ jobs:
     name: PHP bindings
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    outputs:
+      percent: ${{ steps.coverage.outputs.percent }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - name: Match checkout file ownership
         run: |
           printf 'LOCAL_UID=%s\n' "$(id -u)" >> "$GITHUB_ENV"
@@ -31,5 +35,43 @@ jobs:
         run: docker compose run --rm -T php composer lint
       - name: Run binding tests
         run: docker compose run --rm -T php composer test
-      - name: Run Laravel integration tests
-        run: docker compose run --rm -T php sh docker/test-laravel.sh
+      - name: Run both suites with Laravel and measure line coverage
+        run: docker compose run --rm -T php sh docker/test-laravel.sh --coverage
+      - name: Summarize line coverage
+        id: coverage
+        run: |
+          percent=$(docker compose run --rm -T php php -r '
+              $report = simplexml_load_file("coverage/cobertura.xml");
+              printf("%.1f%%", 100 * (int) $report["lines-covered"] / (int) $report["lines-valid"]);
+          ')
+          printf 'percent=%s\n' "$percent" >> "$GITHUB_OUTPUT"
+          printf 'Line coverage: **%s**\n' "$percent" >> "$GITHUB_STEP_SUMMARY"
+
+  publish-coverage:
+    name: Update coverage badge
+    needs: php
+    if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Publish SVG on the coverage-badge branch
+        env:
+          PERCENT: ${{ needs.php.outputs.percent }}
+        run: |
+          [[ "$PERCENT" =~ ^([0-9]{1,2}\.[0-9]|100\.0)%$ ]]
+          sed "s/@COVERAGE@/$PERCENT/g" .github/coverage.svg > "$RUNNER_TEMP/coverage.svg"
+          if git ls-remote --exit-code --heads origin coverage-badge; then
+            git fetch --depth=1 origin refs/heads/coverage-badge
+            git switch -c coverage-badge FETCH_HEAD
+          else
+            git switch --orphan coverage-badge
+          fi
+          cp "$RUNNER_TEMP/coverage.svg" coverage.svg
+          git add coverage.svg
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Update line coverage to $PERCENT"
+            git push origin HEAD:refs/heads/coverage-badge
+          fi

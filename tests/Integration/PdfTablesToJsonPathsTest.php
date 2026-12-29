@@ -6,10 +6,8 @@ namespace Mpa12\PdfTablesToJson\Tests\Integration;
 
 use Mpa12\PdfTablesToJson\Exception\OperationException;
 use Mpa12\PdfTablesToJson\Tests\Support\FilesystemTestCase;
-use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-#[CoversNothing]
 final class PdfTablesToJsonPathsTest extends FilesystemTestCase
 {
     #[DataProvider('unsafeOutputPaths')]

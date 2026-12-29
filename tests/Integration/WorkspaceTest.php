@@ -6,9 +6,7 @@ namespace Mpa12\PdfTablesToJson\Tests\Integration;
 
 use Mpa12\PdfTablesToJson\Tests\Support\FilesystemTestCase;
 use Mpa12\PdfTablesToJson\Workspace;
-use PHPUnit\Framework\Attributes\CoversNothing;
 
-#[CoversNothing]
 final class WorkspaceTest extends FilesystemTestCase
 {
     public function test_removes_nested_files_and_links_without_following_targets(): void

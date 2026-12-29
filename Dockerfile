@@ -5,6 +5,8 @@ RUN apt-get update \
     && docker-php-ext-install -j"$(nproc)" dom mbstring xml xmlwriter posix \
     && rm -rf /var/lib/apt/lists/*
 
+RUN pecl install xdebug-3.5.0 && pecl clear-cache
+
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
 ENV COMPOSER_HOME=/tmp/composer

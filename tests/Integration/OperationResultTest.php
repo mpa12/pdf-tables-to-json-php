@@ -5,10 +5,8 @@ declare(strict_types=1);
 namespace Mpa12\PdfTablesToJson\Tests\Integration;
 
 use Mpa12\PdfTablesToJson\Tests\Support\FilesystemTestCase;
-use PHPUnit\Framework\Attributes\CoversNothing;
 use stdClass;
 
-#[CoversNothing]
 final class OperationResultTest extends FilesystemTestCase
 {
     public function test_serializes_data_and_empty_artifacts(): void

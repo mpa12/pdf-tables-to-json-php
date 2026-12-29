@@ -2,6 +2,8 @@
 
 **English** · [Русский](README.ru.md)
 
+[![Line coverage](https://raw.githubusercontent.com/mpa12/pdf-tables-to-json-php/coverage-badge/coverage.svg)](docs/development/README.md#line-coverage)
+
 Extract tables from scanned and searchable PDFs in PHP or Laravel. The client runs
 [nine local utilities](https://github.com/mpa12/pdf-tables-to-json) and returns rows of strings.
 It works best with visible cell borders. Borderless tables can go undetected.

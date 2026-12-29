@@ -2,6 +2,8 @@
 
 [English](README.md) · **Русский**
 
+[![Покрытие строк кода](https://raw.githubusercontent.com/mpa12/pdf-tables-to-json-php/coverage-badge/coverage.svg)](docs/ru/development/README.md#покрытие-строк-кода)
+
 Извлекайте таблицы из сканов и PDF с текстовым слоем в PHP или Laravel. Клиент запускает
 [девять локальных утилит](https://github.com/mpa12/pdf-tables-to-json) и возвращает строки таблиц в виде массивов текстовых значений.
 Лучше всего подходят таблицы с видимыми границами ячеек. Таблицы без границ программа может пропустить.

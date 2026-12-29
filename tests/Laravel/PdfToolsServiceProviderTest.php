@@ -11,9 +11,7 @@ use Mpa12\PdfTablesToJson\Laravel\PdfTablesToJson as PdfFacade;
 use Mpa12\PdfTablesToJson\Laravel\PdfToolsServiceProvider;
 use Mpa12\PdfTablesToJson\PdfTablesToJson;
 use Mpa12\PdfTablesToJson\Tests\Support\FilesystemTestCase;
-use PHPUnit\Framework\Attributes\CoversNothing;
 
-#[CoversNothing]
 final class PdfToolsServiceProviderTest extends FilesystemTestCase
 {
     public function test_configured_singleton_and_facade(): void

@@ -35,6 +35,18 @@ docker compose run --rm php sh docker/test-laravel.sh
 
 The Laravel helper installs Laravel 12 in a temporary directory. It leaves the checkout's Composer files and dependencies unchanged. The development image does not include the native PDF tools.
 
+## Line coverage
+
+The README badge shows the percentage of executable lines in `src/` covered by the contract and Laravel tests. It excludes the native PDF tools. GitHub Actions updates the SVG on the `coverage-badge` branch after a successful run on the default branch.
+
+After the Docker setup above, run both suites with Xdebug in coverage mode:
+
+```sh
+docker compose run --rm php sh docker/test-laravel.sh --coverage
+```
+
+PHPUnit prints a summary and writes `coverage/cobertura.xml`.
+
 ## Trace a call
 
 1. [PdfTablesToJson](../../src/PdfTablesToJson.php) validates options, resolves the fixed executable and checks the input and destination paths.
